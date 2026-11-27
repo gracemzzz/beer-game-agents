@@ -1,0 +1,6 @@
+numpy>=1.23
+pandas>=1.4
+scipy>=1.9
+pytest>=7
+openai>=2,<3        # only for live OpenAI runs
+anthropic>=1,<2     # only for live Anthropic runs (needs Python >= 3.10)

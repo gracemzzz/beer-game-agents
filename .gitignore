@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.env.*
+.DS_Store
+*.tmp
+
+# Synthetic mock-agent output: regenerate with `python run.py <experiment>`. Never research data.
+experiments/*/runs_mock/
+experiments/*/results_mock/

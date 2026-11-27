@@ -1,0 +1,29 @@
+{
+  "title": "Pilot: fictional student time pressure and education (API version of the old Experiment 14 design)",
+  "weeks": 24,
+  "demand": {"type": "uniform", "low": 0, "high": 8},
+  "blocks": {"count": 2, "first_seed": 1460001},
+  "conditions": {
+    "A": {"label": "120 s + control reading", "fictional_seconds": 120, "reading": "prompts/reading_control.md"},
+    "B": {"label": "8 s + control reading", "fictional_seconds": 8, "reading": "prompts/reading_control.md"},
+    "C": {"label": "8 s + education reading", "fictional_seconds": 8, "reading": "prompts/reading_education.md"}
+  },
+  "prompts": {
+    "instructions": "prompts/student.md",
+    "time_allowance": "prompts/time_allowance.md",
+    "quiz": "prompts/quiz.json"
+  },
+  "memory": "full_conversation",
+  "agent": {
+    "provider": "openai",
+    "model": "gpt-6-astra",
+    "max_output_tokens": 16000,
+    "options": {"reasoning": {"effort": "xhigh"}},
+    "price_usd_per_million_tokens": {"input": null, "cached_input": null, "output": null}
+  },
+  "budget_usd": 1.0,
+  "analysis": {
+    "fit_weeks": 22,
+    "comparisons": [["B", "A"], ["C", "B"]]
+  }
+}
