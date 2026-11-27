@@ -52,7 +52,7 @@ cat experiments/01_time_pressure_pilot/README.md
 
 ## What carried over from the old repo, and what did not
 
-Old repo: https://github.com/gracemzzz/beer-game-experiment. Local copy: `~/Desktop/Y3S1/Project/beer_game_experiment`. Its own handoff is `AGENT_HANDOFF.md` there.
+Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracemzzz/beer-game-experiment. Local copy: `~/Desktop/Y3S1/Project/beer_game_experiment`. Its own handoff is `AGENT_HANDOFF.md` there. Do not add new work to it.
 
 - **Carried over:** the engine (`src/beergame_study/manual_weekly_v3.py`), Experiment 14 design (A = 120 s + control, B = 8 s + control, C = 8 s + education), reading texts (unchanged), quiz (unchanged), student profiles, demand generator, outcome definitions, Croson–Donohue G with OLS + Tobit (Experiment 16), matched-block sign-flip inference, budget-cap discipline, keys only in env vars.
 - **Changed:** prompts adapted for direct API use (see `prompts/README.md`). The old local-agent "controller/transport" CLI was replaced by direct API calls.
@@ -66,6 +66,11 @@ Old repo: https://github.com/gracemzzz/beer-game-experiment. Local copy: `~/Desk
 3. Should the next study use **one agent per role** instead of one agent per chain?
 
 ## Progress log (newest first)
+
+### 2026-11-27 — Old repo closed (Claude Code, Opus 5.5)
+
+- Old repo gracemzzz/beer-game-experiment: committed and pushed the previously unsaved Experiment 16 folder plus its README links (commit 255e457c). Added a "Closed 27 November 2026" note at the top of its README pointing here. It was not archived on GitHub (owner's choice); its local copy is clean and in sync.
+- Opened this repo in its own VS Code window. No code changes.
 
 ### 2026-11-27 — Repo created (Claude Code, Opus 5.5)
 
