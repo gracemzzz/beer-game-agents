@@ -1,0 +1,1058 @@
+{
+  "AC-A-retailer": {
+    "condition": "AC",
+    "squad": "AC-A",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AC"
+      }
+    ]
+  },
+  "AC-A-wholesaler": {
+    "condition": "AC",
+    "squad": "AC-A",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AC"
+      }
+    ]
+  },
+  "AC-A-distributor": {
+    "condition": "AC",
+    "squad": "AC-A",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AC"
+      }
+    ]
+  },
+  "AC-A-brewery": {
+    "condition": "AC",
+    "squad": "AC-A",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AC"
+      }
+    ]
+  },
+  "AC-B-retailer": {
+    "condition": "AC",
+    "squad": "AC-B",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AC"
+      }
+    ]
+  },
+  "AC-B-wholesaler": {
+    "condition": "AC",
+    "squad": "AC-B",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AC"
+      }
+    ]
+  },
+  "AC-B-distributor": {
+    "condition": "AC",
+    "squad": "AC-B",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AC"
+      }
+    ]
+  },
+  "AC-B-brewery": {
+    "condition": "AC",
+    "squad": "AC-B",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AC"
+      }
+    ]
+  },
+  "AE-A-retailer": {
+    "condition": "AE",
+    "squad": "AE-A",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AE"
+      }
+    ]
+  },
+  "AE-A-wholesaler": {
+    "condition": "AE",
+    "squad": "AE-A",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AE"
+      }
+    ]
+  },
+  "AE-A-distributor": {
+    "condition": "AE",
+    "squad": "AE-A",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AE"
+      }
+    ]
+  },
+  "AE-A-brewery": {
+    "condition": "AE",
+    "squad": "AE-A",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_AE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_AE"
+      }
+    ]
+  },
+  "AE-B-retailer": {
+    "condition": "AE",
+    "squad": "AE-B",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AE"
+      }
+    ]
+  },
+  "AE-B-wholesaler": {
+    "condition": "AE",
+    "squad": "AE-B",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AE"
+      }
+    ]
+  },
+  "AE-B-distributor": {
+    "condition": "AE",
+    "squad": "AE-B",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AE"
+      }
+    ]
+  },
+  "AE-B-brewery": {
+    "condition": "AE",
+    "squad": "AE-B",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_AE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_AE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_AE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_AE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_AE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_AE"
+      }
+    ]
+  },
+  "TC-A-retailer": {
+    "condition": "TC",
+    "squad": "TC-A",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TC"
+      }
+    ]
+  },
+  "TC-A-wholesaler": {
+    "condition": "TC",
+    "squad": "TC-A",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TC"
+      }
+    ]
+  },
+  "TC-A-distributor": {
+    "condition": "TC",
+    "squad": "TC-A",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TC"
+      }
+    ]
+  },
+  "TC-A-brewery": {
+    "condition": "TC",
+    "squad": "TC-A",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TC"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TC"
+      }
+    ]
+  },
+  "TC-B-retailer": {
+    "condition": "TC",
+    "squad": "TC-B",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TC"
+      }
+    ]
+  },
+  "TC-B-wholesaler": {
+    "condition": "TC",
+    "squad": "TC-B",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TC"
+      }
+    ]
+  },
+  "TC-B-distributor": {
+    "condition": "TC",
+    "squad": "TC-B",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TC"
+      }
+    ]
+  },
+  "TC-B-brewery": {
+    "condition": "TC",
+    "squad": "TC-B",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TC"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TC"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TC"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TC"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TC"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TC"
+      }
+    ]
+  },
+  "TE-A-retailer": {
+    "condition": "TE",
+    "squad": "TE-A",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TE"
+      }
+    ]
+  },
+  "TE-A-wholesaler": {
+    "condition": "TE",
+    "squad": "TE-A",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TE"
+      }
+    ]
+  },
+  "TE-A-distributor": {
+    "condition": "TE",
+    "squad": "TE-A",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TE"
+      }
+    ]
+  },
+  "TE-A-brewery": {
+    "condition": "TE",
+    "squad": "TE-A",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b01_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b02_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b03_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b04_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b05_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b06_TE"
+      },
+      {
+        "label": "P7",
+        "chain_id": "b07_TE"
+      }
+    ]
+  },
+  "TE-B-retailer": {
+    "condition": "TE",
+    "squad": "TE-B",
+    "role": "retailer",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TE"
+      }
+    ]
+  },
+  "TE-B-wholesaler": {
+    "condition": "TE",
+    "squad": "TE-B",
+    "role": "wholesaler",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TE"
+      }
+    ]
+  },
+  "TE-B-distributor": {
+    "condition": "TE",
+    "squad": "TE-B",
+    "role": "distributor",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TE"
+      }
+    ]
+  },
+  "TE-B-brewery": {
+    "condition": "TE",
+    "squad": "TE-B",
+    "role": "factory",
+    "participants": [
+      {
+        "label": "P1",
+        "chain_id": "b08_TE"
+      },
+      {
+        "label": "P2",
+        "chain_id": "b09_TE"
+      },
+      {
+        "label": "P3",
+        "chain_id": "b10_TE"
+      },
+      {
+        "label": "P4",
+        "chain_id": "b11_TE"
+      },
+      {
+        "label": "P5",
+        "chain_id": "b12_TE"
+      },
+      {
+        "label": "P6",
+        "chain_id": "b13_TE"
+      }
+    ]
+  }
+}

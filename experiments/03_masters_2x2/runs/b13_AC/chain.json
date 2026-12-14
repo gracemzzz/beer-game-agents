@@ -1,0 +1,83 @@
+{
+  "chain_id": "b13_AC",
+  "block_id": "b13",
+  "seed": 1470013,
+  "condition": "AC",
+  "condition_label": "120 s + control video",
+  "mode": "participant_agents",
+  "runner": "claude_code_subagents",
+  "condition_settings": {
+    "label": "120 s + control video",
+    "fictional_seconds": 120,
+    "factors": {
+      "T": 0,
+      "E": 0
+    },
+    "videos": [
+      {
+        "title": "How the Beer Game works",
+        "file": "prompts/video_intro.md"
+      },
+      {
+        "title": "How beer labels shape taste",
+        "file": "prompts/video_control.md"
+      }
+    ]
+  },
+  "weeks": 48,
+  "demand": {
+    "type": "uniform",
+    "low": 0,
+    "high": 8
+  },
+  "memory": "agent_context",
+  "synthetic": false,
+  "agent": {
+    "provider": "claude_code_subagent",
+    "model": "claude-opus-5-5 (Claude Code general-purpose subagents, inheriting the session model)"
+  },
+  "personas": {
+    "retailer": "You are a master's student studying nursing. You are reasonably comfortable with numbers. You are organized and careful, you usually stay calm when things are uncertain, and you are comfortable taking chances. You rarely play strategy or simulation games, and you signed up mainly for the participation payment. You have never played the Beer Game and have no supply-chain work experience.",
+    "wholesaler": "You are a master's student studying economics. You are very comfortable with numbers. You are relaxed and spontaneous, you usually stay calm when things are uncertain, and you prefer to play it safe. You often play strategy or simulation games, and you signed up mainly for the participation payment. You have never played the Beer Game and have no supply-chain work experience.",
+    "distributor": "You are a master's student studying biology. You are very comfortable with numbers. You are organized and careful, you tend to get anxious when things are uncertain, and you prefer to play it safe. You rarely play strategy or simulation games, and you signed up because the game sounded interesting. You have never played the Beer Game and have no supply-chain work experience.",
+    "factory": "You are a master's student studying chemistry. You are reasonably comfortable with numbers. You are organized and careful, you usually stay calm when things are uncertain, and you prefer to play it safe. You often play strategy or simulation games, and you signed up because the game sounded interesting. You have never played the Beer Game and have no supply-chain work experience."
+  },
+  "players": {
+    "retailer": {
+      "agent": "AC-B-retailer",
+      "label": "P6"
+    },
+    "wholesaler": {
+      "agent": "AC-B-wholesaler",
+      "label": "P6"
+    },
+    "distributor": {
+      "agent": "AC-B-distributor",
+      "label": "P6"
+    },
+    "factory": {
+      "agent": "AC-B-brewery",
+      "label": "P6"
+    }
+  },
+  "status": "complete",
+  "completed_weeks": 48,
+  "cost_usd": 0.0,
+  "created_utc": "2026-12-14T02:18:35+00:00",
+  "updated_utc": "2026-12-14T06:24:59+00:00",
+  "stop_reason": "",
+  "completed_utc": "2026-12-14T06:24:59+00:00",
+  "quiz_scores": {
+    "retailer": 1,
+    "wholesaler": 3,
+    "distributor": 3,
+    "factory": 3
+  },
+  "quiz_questions": 3,
+  "recalled_seconds": {
+    "retailer": 120,
+    "wholesaler": 120,
+    "distributor": 120,
+    "factory": 120
+  }
+}

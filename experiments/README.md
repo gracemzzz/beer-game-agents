@@ -16,6 +16,10 @@ One folder per experiment, numbered in order. Each contains:
 |---|---|---|
 | 01 | [Time-pressure pilot](01_time_pressure_pilot/README.md): A = 120 s + control, B = 8 s + control, C = 8 s + education; 2 blocks | Set up; awaiting model/price/budget decision |
 | 02 | [Simulated participants, 2 × 2](02_participants_2x2/README.md): 120 s / 8 s × control / education video; played by Claude Code subagents (no API); no information sharing; 48 weeks; 52 teams = 208 participants; H1–H7 | Complete (2026-11-28) |
+| 03 | [Master’s students](03_masters_2x2/README.md), matched four-cell repeat of 02 | Complete |
+| 04 | [Supply-chain professionals](04_professionals_2x2/README.md), matched four-cell repeat of 02 | Complete |
+
+[Results across all three personas](PERSONA_COMPARISON.md).
 
 ## Starting a new experiment
 

@@ -1,0 +1,168 @@
+{
+  "checked_utc": "2026-12-14T07:06:01+00:00",
+  "transcripts_dir": "C:\\Users\\26049/.claude/projects/C--Users-26049-Documents-beer-game-agents/9080b2c4-0d42-4eb7-a1c2-5fc3c2f6be84/subagents",
+  "agents": {
+    "AC-A-retailer": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "AE-B-brewery": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "AE-B-distributor": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "TC-B-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 54,
+      "violations": []
+    },
+    "AE-B-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 58,
+      "violations": []
+    },
+    "TC-B-retailer": {
+      "transcripts": 1,
+      "tool_calls": 54,
+      "violations": []
+    },
+    "AC-A-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 59,
+      "violations": []
+    },
+    "TE-A-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "TC-A-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "AC-B-retailer": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "TC-B-distributor": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "AE-B-retailer": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "TC-A-retailer": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "AE-A-brewery": {
+      "transcripts": 1,
+      "tool_calls": 53,
+      "violations": []
+    },
+    "AC-A-brewery": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "AE-A-retailer": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "AE-A-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 53,
+      "violations": []
+    },
+    "TE-A-retailer": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "TE-B-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "AC-A-distributor": {
+      "transcripts": 1,
+      "tool_calls": 57,
+      "violations": []
+    },
+    "TE-B-brewery": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "TE-B-retailer": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "AE-A-distributor": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "AC-B-distributor": {
+      "transcripts": 1,
+      "tool_calls": 56,
+      "violations": []
+    },
+    "AC-B-wholesaler": {
+      "transcripts": 1,
+      "tool_calls": 59,
+      "violations": []
+    },
+    "AC-B-brewery": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "TC-A-brewery": {
+      "transcripts": 1,
+      "tool_calls": 59,
+      "violations": []
+    },
+    "TC-A-distributor": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "TC-B-brewery": {
+      "transcripts": 1,
+      "tool_calls": 55,
+      "violations": []
+    },
+    "TE-B-distributor": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "TE-A-brewery": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    },
+    "TE-A-distributor": {
+      "transcripts": 1,
+      "tool_calls": 52,
+      "violations": []
+    }
+  },
+  "agents_without_transcript": [],
+  "total_violations": 0
+}

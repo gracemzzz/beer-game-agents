@@ -74,6 +74,8 @@ def check_config(config: dict) -> None:
         need(config["mode"] == "participant_agents", "runner claude_code_subagents needs mode participant_agents")
         need(isinstance(sub.get("squads_per_condition"), int) and sub["squads_per_condition"] >= 1,
              "subagents.squads_per_condition must be a positive integer")
+        need(sub.get("cohort", "undergraduate") in ("undergraduate", "masters", "professional"),
+             "unknown subagents.cohort")
         need((REPO / sub.get("brief", "")).is_file(), "subagents.brief file not found")
         need(isinstance(sub.get("model"), str) and sub["model"], "subagents.model is required")
     agent = config.get("agent", {})

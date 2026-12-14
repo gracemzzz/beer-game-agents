@@ -21,6 +21,32 @@ def config(tmp_path):
     return cfg
 
 
+@pytest.mark.parametrize("experiment,identity,experience", [
+    ("03_masters_2x2", "master's student studying", "no supply-chain work experience"),
+    ("04_professionals_2x2", "supply-chain operations professional", "coordinating orders and deliveries"),
+])
+def test_replication_matches_baseline_with_consistent_profiles(tmp_path, experiment, identity, experience):
+    from beergame.config import chain_list
+
+    old = load_config("experiments/02_participants_2x2")
+    cfg = load_config(f"experiments/{experiment}")
+    assert chain_list(cfg) == chain_list(old)
+    for key in ("weeks", "demand", "conditions", "analysis", "memory", "runner"):
+        assert cfg[key] == old[key]
+    assert subagents.plan(cfg) == subagents.plan(old)
+    cfg.update(experiment_dir=str(tmp_path), experiment_arg=f"experiments/{experiment}")
+    subagents.setup(cfg)
+    brief = subagents.cmd_brief(cfg, "AC-A-retailer")
+    chain = json.loads((tmp_path / "runs/b01_AC/chain.json").read_text(encoding="utf-8"))
+    for text in (brief, *chain["personas"].values()):
+        assert identity in text and experience in text and "undergraduate" not in text
+        assert "never played the Beer Game" in text
+    screen = subagents.cmd_play(cfg, "AC-A-retailer", wait_seconds=0)
+    assert "each participant's order" in screen
+    if cfg["subagents"]["cohort"] == "professional":
+        assert "no supply-chain work experience" not in brief and "student" not in brief
+
+
 def screens(output):
     """Parse 'P1 | week 3 | customer_orders 5 | ...' lines into {label: fields}."""
     rows = {}
@@ -104,6 +130,29 @@ def test_controller_matches_the_engine_and_participant_screens(config, tmp_path)
         game.commit([weeks[week][r]["order"] for r in ("retailer", "wholesaler", "distributor", "factory")])
 
 
+def test_stale_status_is_derived_only_from_a_full_unique_turn_log(config):
+    from beergame.analysis import load_participants, load_runs
+
+    play_all(config)
+    folder = subagents.runs(config) / "b01_TC"
+    path = folder / "chain.json"
+    info = json.loads(path.read_text())
+    info.update(status="running", quiz_scores={})
+    path.write_text(json.dumps(info))
+    saved = path.read_bytes()
+    assert subagents.result_info(path)["status"] == "complete"
+    assert all(r["status"] == "complete" for r in subagents.status(config))
+    assert len(load_participants(config, True)) == 48
+    chains, _ = load_runs(config, True)
+    assert (chains.status == "complete").all()
+    assert path.read_bytes() == saved
+    turns = folder / "turns.jsonl"
+    lines = turns.read_text().splitlines()
+    # Same number of rows, but a duplicated quiz cannot stand in for the missing one.
+    turns.write_text("\n".join(lines[:-1] + [lines[-2]]) + "\n")
+    assert subagents.result_info(path)["status"] == "running"
+
+
 def test_bad_input_is_rejected_and_not_recorded(config):
     out = subagents.cmd_play(config, "AC-A-wholesaler", wait_seconds=0)
     labels = list(screens(out))
@@ -163,6 +212,22 @@ def test_figures_are_drawn_from_results(config):
     paths = figures.draw(out, synthetic=True)
     assert [p.name.split("_")[0] for p in paths] == [str(i) for i in range(1, 21)]
     assert all(p.stat().st_size > 10_000 for p in paths)
+
+
+def test_persona_bar_charts_match_cell_means(config, tmp_path):
+    pytest.importorskip("matplotlib")
+    from beergame import persona_figures
+    play_all(config)
+    out = analyze(config, live=True)
+    paths = persona_figures.draw({"First": out.parent, "Second": out.parent}, tmp_path / "bars")
+    assert [p.name for p in paths][:2] == ["0_all_metrics.png", "1_alpha_N.png"] and len(paths) == 8
+    table = pd.read_csv(paths[-1])
+    cells = pd.read_csv(out / "cell_means.csv").set_index("condition")
+    for metric in ("alpha_N", "total_cost", "bullwhip"):
+        mine = table[(table.cohort == "Second") & (table.metric == metric)].set_index("condition")["mean"]
+        assert (mine - cells[metric]).abs().max() < 1e-9
+    under = table[(table.cohort == "First") & (table.metric == "underweighting")].set_index("condition")["mean"]
+    assert (under - 100 * cells.underweighting_share).abs().max() < 1e-9
 
 
 def test_figure_p_values_are_reported_as_thresholds():

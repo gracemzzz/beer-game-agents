@@ -1,0 +1,25 @@
+{
+  "43": {
+    "wholesaler": {
+      "order": 4,
+      "agent": "TC-B-wholesaler",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:52:31+00:00",
+      "user_message": "P5 | week 43 | customer_orders 4 | incoming_delivery 5 | outgoing_delivery 4 | inventory 2 | backorders 0 | cost_this_week 1.0 | total_cost_so_far 250.5"
+    },
+    "retailer": {
+      "order": 1,
+      "agent": "TC-B-retailer",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:52:32+00:00",
+      "user_message": "P5 | week 43 | customer_orders 0 | incoming_delivery 7 | outgoing_delivery 0 | inventory 10 | backorders 0 | cost_this_week 5.0 | total_cost_so_far 221.0"
+    },
+    "factory": {
+      "order": 9,
+      "agent": "TC-B-brewery",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:52:32+00:00",
+      "user_message": "P5 | week 43 | customer_orders 8 | incoming_delivery 0 | outgoing_delivery 8 | inventory 2 | backorders 0 | cost_this_week 1.0 | total_cost_so_far 243.5"
+    }
+  }
+}

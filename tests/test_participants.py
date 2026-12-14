@@ -66,9 +66,9 @@ def test_each_participant_sees_only_their_videos_and_role(config):
     education = participants.system_prompt(config, config["conditions"]["TE"], "retailer", persona)
     control = participants.system_prompt(config, config["conditions"]["TC"], "retailer", persona)
     adequate = participants.system_prompt(config, config["conditions"]["AE"], "retailer", persona)
-    intro = open("prompts/video_intro.md").read().strip()
-    lesson = open("prompts/video_education.md").read().strip()
-    labels = open("prompts/video_control.md").read().strip()
+    intro = open("prompts/video_intro.md", encoding="utf-8").read().strip()
+    lesson = open("prompts/video_education.md", encoding="utf-8").read().strip()
+    labels = open("prompts/video_control.md", encoding="utf-8").read().strip()
     assert intro in education and intro in control
     assert lesson in education and labels not in education
     assert labels in control and lesson not in control

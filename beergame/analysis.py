@@ -30,7 +30,6 @@ roles and weeks are repeated measurements, not independent samples.
 from __future__ import annotations
 
 import itertools
-import json
 import math
 from pathlib import Path
 
@@ -40,6 +39,7 @@ import pandas as pd
 from .config import chain_list
 from .engine import ROLES
 from .runner import read_jsonl, runs_dir
+from .subagents import result_info
 
 OUTCOMES = ["total_cost", "holding_cost", "backlog_cost", "order_variance", "bullwhip", "bullwhip_vs_demand",
             "zero_order_share", "alpha_N", "alpha_I", "underweighting_share", "alpha_N_tobit", "alpha_I_tobit"]
@@ -54,9 +54,7 @@ def load_participants(config: dict, live: bool) -> pd.DataFrame:
     rows = []
     for chain in chain_list(config):
         path = runs_dir(config, live) / chain["chain_id"]
-        if not (path / "chain.json").exists():
-            continue
-        info = json.loads((path / "chain.json").read_text())
+        info = result_info(path / "chain.json")
         if info.get("status") != "complete" or "personas" not in info:
             continue
         quiz = {t["role"]: t for t in read_jsonl(path / "turns.jsonl") if t["kind"] == "quiz"}
@@ -80,7 +78,7 @@ def load_runs(config: dict, live: bool):
     chain_rows, week_rows = [], []
     for chain in chain_list(config):
         path = folder / chain["chain_id"]
-        info = json.loads((path / "chain.json").read_text()) if (path / "chain.json").exists() else {}
+        info = result_info(path / "chain.json")
         status = info.get("status", "not started")
         quiz_score, recalled = info.get("quiz_score"), info.get("recalled_seconds")
         if isinstance(info.get("quiz_scores"), dict):  # participant mode: mean over the four participants

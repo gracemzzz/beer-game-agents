@@ -27,11 +27,16 @@ order is final. All writes happen under one file lock, so agents can run in para
 """
 from __future__ import annotations
 
-import fcntl
+import os
 import json
 import time
 from contextlib import contextmanager
 from pathlib import Path
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 from . import prompts
 from .config import chain_list
@@ -66,12 +71,14 @@ def runs(config) -> Path:
 def locked(config):
     folder = runs(config)
     folder.mkdir(parents=True, exist_ok=True)
-    with open(folder / ".lock", "w") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+    with open(folder / ".lock", "a+b") as handle:
+        if os.name == "nt":
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield  # Closing the handle releases the lock, including on exceptions.
+
 
 
 # -------------------------------------------------------------------- plan ----
@@ -98,15 +105,20 @@ def plan(config) -> dict:
     return agents
 
 
+def participant_noun(config) -> str:
+    return "participant" if "cohort" in config["subagents"] else "student"
+
+
 def brief_text(config, agent: dict) -> str:
+    cohort = config["subagents"].get("cohort", "undergraduate")
     condition = config["conditions"][agent["condition"]]
     chains = {c["chain_id"]: c for c in chain_list(config)}
     videos = "\n\n".join(f"## Video {i}: {v['title']}\n\n{prompts.read_text(v['file'])}"
                          for i, v in enumerate(condition["videos"], start=1))
     people = "\n".join(
-        f"- **{p['label']}**: {persona_text(persona_traits(chains[p['chain_id']]['seed'])[agent['role']], 'they')}"
+        f"- **{p['label']}**: {persona_text(persona_traits(chains[p['chain_id']]['seed'])[agent['role']], 'they', cohort)}"
         for p in agent["participants"])
-    allowance = TIME_TEXT.replace("{seconds}", str(condition["fictional_seconds"])) \
+    allowance = TIME_TEXT.replace("student", participant_noun(config)).replace("{seconds}", str(condition["fictional_seconds"])) \
         if condition.get("fictional_seconds") is not None else ""
     text = prompts.read_text(config["subagents"]["brief"])
     for key, value in (("{count}", str(len(agent["participants"]))), ("{videos}", videos),
@@ -147,7 +159,8 @@ def setup(config) -> dict:
                 condition_settings=config["conditions"][chain["condition"]], weeks=config["weeks"],
                 demand=config["demand"], memory="agent_context", synthetic=False,
                 agent=dict(provider="claude_code_subagent", model=config["subagents"]["model"]),
-                personas={role: persona_text(t) for role, t in persona_traits(chain["seed"]).items()},
+                personas={role: persona_text(t, cohort=config["subagents"].get("cohort", "undergraduate"))
+                         for role, t in persona_traits(chain["seed"]).items()},
                 players={role: by_chain[chain["chain_id"]][role] for role in ROLES},
                 status="running", completed_weeks=0, cost_usd=0.0, created_utc=now()))
     return agents
@@ -300,18 +313,19 @@ def cmd_play(config, agent_id, orders_text=None, wait_seconds=90.0, poll=2.0) ->
         if due or over or time.monotonic() >= deadline:
             break
         time.sleep(poll)
+    noun = participant_noun(config)
     cli = f"python simulate.py {config['experiment_arg']}"
     if over:
-        parts.append(f"GAME OVER for all your students. Next run: {cli} quiz {agent_id}")
+        parts.append(f"GAME OVER for all your {noun}s. Next run: {cli} quiz {agent_id}")
     elif due:
         week = due[0][2]["week"]
         lines = [screen_line(label, s["states"][agent["role"]],
                              s["totals"][agent["role"]] + s["states"][agent["role"]]["cost"]) for label, _, s in due]
         example = " ".join(f"{label}=<order>" for label, _, _ in due)
         parts += [f"SCREENS, week {week}:"] + lines + [
-            f'Decide each student\'s order, then run: {cli} play {agent_id} --orders "{example}"']
+            f'Decide each {noun}\'s order, then run: {cli} play {agent_id} --orders "{example}"']
     else:
-        parts.append(f"WAITING: your students' teammates have not finished this week yet. "
+        parts.append(f"WAITING: your {noun}s' teammates have not finished this week yet. "
                      f"Run the same command again: {cli} play {agent_id}")
     output = "\n".join(parts)
     _log(config, agent_id, "play", orders_text, output)
@@ -348,6 +362,7 @@ def cmd_quiz(config, agent_id, answers_text=None) -> str:
     agent = _agent(config, agent_id)
     quiz = prompts.load_quiz(config)
     ask_seconds = config["conditions"][agent["condition"]].get("fictional_seconds") is not None
+    noun = participant_noun(config)
     cli = f"python simulate.py {config['experiment_arg']}"
     with locked(config):
         states = {p["label"]: chain_state(config, p["chain_id"]) for p in agent["participants"]}
@@ -357,10 +372,10 @@ def cmd_quiz(config, agent_id, answers_text=None) -> str:
             return output
         open_labels = [label for label, s in states.items() if agent["role"] not in s["quiz"]]
         if not open_labels:
-            output = "ALL DONE. Every one of your students has finished. Reply DONE."
+            output = f"ALL DONE. Every one of your {noun}s has finished. Reply DONE."
         elif answers_text is None:
-            lines = ["The game is over. Each of your students now answers these untimed questions, "
-                     "on their own, as that student would:"]
+            lines = [f"The game is over. Each of your {noun}s now answers these untimed questions, "
+                     f"on their own, as that {noun} would:"]
             for q in quiz:
                 lines.append(f"{q['question_id']}. {q['question']}")
                 lines += [f"   {k}. {v}" for k, v in sorted(q["choices"].items())]
@@ -368,7 +383,7 @@ def cmd_quiz(config, agent_id, answers_text=None) -> str:
                 lines.append("seconds: How many seconds did you have to enter each weekly order?")
             fmt = "A,B,C" + (",SECONDS" if ask_seconds else "")
             example = " ".join(f"{label}=<answers>" for label in open_labels)
-            lines.append(f'Answer for each student in the order {", ".join(q["question_id"] for q in quiz)}'
+            lines.append(f'Answer for each {noun} in the order {", ".join(q["question_id"] for q in quiz)}'
                          + (", seconds" if ask_seconds else "") + f' (format LABEL={fmt}), then run: '
                          f'{cli} quiz {agent_id} --answers "{example}"')
             output = "\n".join(lines)
@@ -401,7 +416,7 @@ def cmd_quiz(config, agent_id, answers_text=None) -> str:
                                 recalled_seconds={r: s["quiz"][r]["answers"].get(SECONDS_KEY) for r in ROLES})
                 info["updated_utc"] = now()
                 write_json(folder / "chain.json", info)
-            output = "Recorded. ALL DONE. Every one of your students has finished. Reply DONE."
+            output = f"Recorded. ALL DONE. Every one of your {noun}s has finished. Reply DONE."
     _log(config, agent_id, "quiz", answers_text, output)
     return output
 
@@ -411,12 +426,33 @@ def cmd_quiz_text(quiz, ask_seconds) -> str:
                       + ([{"question_id": SECONDS_KEY}] if ask_seconds else []), ensure_ascii=False)
 
 
+def result_info(path: Path) -> dict:
+    """Read chain metadata, recognizing a complete turn log if its final status write failed."""
+    if not path.exists():
+        return {}
+    info = json.loads(path.read_text(encoding="utf-8"))
+    if info.get("runner") != RUNNER or info.get("status") != "running":
+        return info
+    turns = read_jsonl(path.with_name("turns.jsonl"))
+    weeks = info["weeks"]
+    if len(turns) != (weeks + 1) * len(ROLES) or not all(t["valid"] for t in turns):
+        return info
+    orders = {(t["week"], t["role"]) for t in turns if t["kind"] == "week"}
+    quizzes = {t["role"]: t for t in turns if t["kind"] == "quiz"}
+    if orders != {(w, r) for w in range(1, weeks + 1) for r in ROLES} or set(quizzes) != set(ROLES):
+        return info
+    # This is a read-only summary of existing decisions. Never repair the raw files.
+    return dict(info, status="complete", completed_weeks=weeks,
+                quiz_scores={r: q["quiz_score"] for r, q in quizzes.items()},
+                recalled_seconds={r: q["answers"].get(SECONDS_KEY) for r, q in quizzes.items()})
+
+
 def status(config) -> list:
     rows = []
     agents = json.loads((runs(config) / "agents.json").read_text()) if (runs(config) / "agents.json").exists() else {}
     for chain in chain_list(config):
         path = runs(config) / chain["chain_id"] / "chain.json"
-        info = json.loads(path.read_text()) if path.exists() else {}
+        info = result_info(path)
         rows.append(dict(chain_id=chain["chain_id"], status=info.get("status", "not set up"),
                          completed_weeks=info.get("completed_weeks", 0), weeks=config["weeks"],
                          squad=next((a["squad"] for a in agents.values()

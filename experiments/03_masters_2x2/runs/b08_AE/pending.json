@@ -1,0 +1,25 @@
+{
+  "14": {
+    "wholesaler": {
+      "order": 3,
+      "agent": "AE-B-wholesaler",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:35:21+00:00",
+      "user_message": "P1 | week 14 | customer_orders 3 | incoming_delivery 3 | outgoing_delivery 3 | inventory 15 | backorders 0 | cost_this_week 7.5 | total_cost_so_far 91.5"
+    },
+    "retailer": {
+      "order": 5,
+      "agent": "AE-B-retailer",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:35:21+00:00",
+      "user_message": "P1 | week 14 | customer_orders 8 | incoming_delivery 2 | outgoing_delivery 8 | inventory 8 | backorders 0 | cost_this_week 4.0 | total_cost_so_far 88.5"
+    },
+    "factory": {
+      "order": 3,
+      "agent": "AE-B-brewery",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:35:22+00:00",
+      "user_message": "P1 | week 14 | customer_orders 2 | incoming_delivery 4 | outgoing_delivery 2 | inventory 11 | backorders 0 | cost_this_week 5.5 | total_cost_so_far 93.0"
+    }
+  }
+}

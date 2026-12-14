@@ -2,7 +2,10 @@
 
 This file is how one agent session hands work to the next. **Before ending a session, update "Current state" and "Next steps", then add a dated entry at the top of the "Progress log".** Keep entries short and factual: what changed, what was verified, what is unfinished.
 
-## Current state (2026-12-03)
+## Current state (2026-12-13)
+
+- **Persona bar charts (2026-12-13):** `python persona_figures.py` writes `experiments/persona_figures/` (an all-measures overview, one chart per measure, `persona_bars.csv`). Bars = cell means per persona × condition, identical to each experiment's `cell_means.csv`.
+- **Experiments 03 and 04 are complete (2026-12-13).** All 52 teams per persona finished on Claude Opus 5.5; 9,984 unique weekly orders and 208 quizzes per run, with model, tool transcripts, orders and engine replay verified. There are no active launch workers. See [the three-persona comparison](experiments/PERSONA_COMPARISON.md) for full H1–H7 results, run exceptions and limitations. Underweighting counts: original undergraduate 207/208, master’s 206/208, professional 205/208. Average lesson-minus-control α_N: −0.0469, +0.0004 and −0.0066 respectively; master’s minus undergraduate +0.0473 and professional minus undergraduate +0.0403. These are AI role-play estimates, not human data.
 
 - **Experiment `02_participants_2x2` is COMPLETE** (2026-11-28), played by 32 Claude Code subagents with no API calls.
   - 52 teams = 208 simulated undergraduates, 2 × 2 (120 s / 8 s × control / education video), no information sharing, 48 weeks.
@@ -29,6 +32,8 @@ This file is how one agent session hands work to the next. **Before ending a ses
   - Live Anthropic runs: conda environment `beergame` (`~/opt/anaconda3/envs/beergame/bin/python`), Python 3.11, anthropic 1.17.0, created 2026-11-28. All tests pass there too. Its `messages.create` accepts `output_config`, `thinking` (with `display`) and `cache_control`.
 
 ## Next steps (in order)
+
+- **Persona follow-up finished; review [the comparison](experiments/PERSONA_COMPARISON.md).** No experiment currently needs to be relaunched. Exact rerun, audit and analysis instructions for a fresh replication are in [03 master’s](experiments/03_masters_2x2/README.md) and [04 professionals](experiments/04_professionals_2x2/README.md). The two saved raw runs are frozen. The early master’s launcher summary says 51/52 because b02_AE’s final metadata write failed; the verified turn log has all four roles, 48 weeks and quizzes, and the controller now reports 52/52 without altering raw files. Before a future run consider hardening interrupted multi-team submissions and ensuring a new screen after a partial failure. No new run, commit or push requested.
 
 0. **After the seminar (advisor meeting, summarized 2026-12-12; owner's tasks unless they ask for help):**
    - Start the working-paper draft (skeleton with literature review, AI experiment design section, placeholders for results) and share it before the next meeting, about a week later.
@@ -123,6 +128,41 @@ Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracem
     - Slides: show only the variables of interest from the equations (full versions as backups), and explain α_N with a benchmark. In the meeting, "−1" was used as the benchmark. Croson & Donohue's benchmark is α_N = α_I. Also report p as "p < .01", not "p = .005"; add a future-study slide and an education slide (Katok & Wu).
 
 ## Progress log (newest first)
+
+### 2026-12-13 — Persona comparison bar charts
+- Added `beergame/persona_figures.py` and `persona_figures.py`: grouped bar charts (x = the four time × video conditions, bars = undergraduate / master's / professional) for α_N, α_I, total cost, order variance, bullwhip and % underweighting, as an overview and one slide per measure, plus `persona_bars.csv`. α bars average fitted participants (as in `cell_means.csv`), other bars average teams; 95% t intervals, captioned as too narrow because of agent clustering. Underweighting bars are labelled with counts (e.g. 51/52).
+- Verified: all plotted means equal the three `cell_means.csv` files exactly; new test `test_persona_bar_charts_match_cell_means`. Fixed `tests/test_participants.py` to read prompt files as UTF-8 (it failed on Windows because of the ’ character; test-only change). `python -m pytest -q`: 60 passed.
+- Linked the charts from `experiments/PERSONA_COMPARISON.md`; command in README. Nothing in `runs/` touched. Not committed.
+
+### 2026-12-13 — Both persona cohorts finished, audited and compared
+
+- All 64 new participant transcripts reported claude-opus-5-5; no prohibited tool calls, no missing transcripts. Every saved order was matched by timestamp, participant label and value to a participant tool call. All 104 new teams replayed with exact states and counts. The original 208 OLS fits also reproduce on this machine (max coefficient difference < 3e-15).
+- Windows file replacement failed 24 times in 03 and 20 in 04; form rejections were 3 and 4. Added a bounded retry for the same serialized bytes, and read-only recovery of a stale final chain summary only when all unique valid turns and quizzes exist. No historical or new raw decisions were edited. Six/eight new teams respectively retained pending entries for already committed weeks. Two professional orders lacked the matching screen before submission (b08_AE and b09_AE, distributor week 2). The inclusive and matched-block-omission results are documented in the comparison.
+- Generated both sets of standard results (including 03 after verifying the stale metadata), compared cell means, all original contrasts, independent squad splits and the screen-exclusion sensitivity. Historical undergraduate group is not a contemporaneous control. No active workers; owner review is next. Local coordinator logs and verification scripts: `%LOCALAPPDATA%/beer-game-agents/launches/personas-20261213-161919/`; coordinator IDs 9080b2c4-0d42-4eb7-a1c2-5fc3c2f6be84 (03) and a261471c-0748-4f67-872a-a75d14e63c25 (04). 59 tests passed; no commit or push.
+
+### 2026-12-13 16:32 HST - Launch status check
+
+- Verified both original worker processes and their waiting logs; each cohort has 52 initialized teams, zero participant logs, zero pending or committed orders and zero completed teams. No retry or new launch was needed. Gameplay remains pending the quota reset.
+
+### 2026-12-13 ? Both persona replications initialized; local launch workers waiting on Claude quota
+
+- Added neutral role-play task/brief, cohort-specific profiles, Windows controller locking and matched experiment configs. Fixed both cohorts at the original 13 blocks and two squads per cell, before any decisions. Original experiment files and runs were not modified.
+- Verified all 32 original briefings still match their saved originals exactly; 56 tests passed on Windows. Setup created 52 teams and 32 agent assignments per cohort. No orders, quizzes or results as of launch.
+- Claude plan preflight on pinned Opus 5.5 returned a five-hour limit resetting 20:10 HST (not successful validation of model access). Both local workers verified alive, waiting until 20:11 HST for a bounded retry. No system scheduler, paid API or replacement model used. Gameplay, transcript audits and comparison still pending.
+
+### 2026-12-13 — Owner selected a second new persona set
+
+- Added people with supply-chain work experience alongside master's students in the proposed four-condition comparison. Checked that both target comparisons retain the original undergraduate benchmark. Exact role/experience wording, sample size and whether to rerun undergraduates remain open. Planning only; no experiment files changed or simulations launched.
+
+### 2026-12-13 — Owner clarified the comparison target
+
+- Revised the recommendation from a one-cell baseline pilot to a matched four-cell replication of Experiment 02. Checked the saved cell means and factorial estimates, including the undergraduate lesson-minus-control effect on α_N averaged over deadlines (−0.0469). No new results, launch, or changes outside this handoff. Block count and whether to include a concurrent undergraduate rerun remain open.
+
+### 2026-12-13 — Persona sensitivity design discussion
+
+- Checked experiment 02's config, the seeded traits and subagent brief. Degree/year appears in the rendered profile and undergraduate status in the shared brief; a new experiment must make both consistent without changing 02.
+- Checked the [Penn manuscript of Croson & Donohue](https://repository.upenn.edu/entities/publication/832b79f1-1689-4567-ba3d-5f128a6f8214): both main studies used undergraduate business students in introductory operations management; a footnote reports a separate Study I check with APICS members. A generic master's persona is not a match to that main sample. Sterman's participant mix was not verified.
+- Compared a degree-only matched pilot, a treatment-interaction design, and a literature-profile comparison. No experiment run, config edit, or test run; only this handoff changed. Design and final N remain open.
 
 ### 2026-12-13 — Repository synced to GitHub (Claude Code, Opus 5.5)
 - Owner asked to sync. `python -m pytest -q`: 54 passed. Committed all work since 2026-11-27 (experiment 02 code, runs, results and figures; human_study/; participant prompts) to `main` and pushed to `origin` (github.com/gracemzzz/beer-game-agents, a **public** repository). `runs_mock/` and `results_mock/` stay ignored.

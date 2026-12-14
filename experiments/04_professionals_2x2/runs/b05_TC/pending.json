@@ -1,0 +1,25 @@
+{
+  "30": {
+    "retailer": {
+      "order": 6,
+      "agent": "TC-A-retailer",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:45:23+00:00",
+      "user_message": "P5 | week 30 | customer_orders 8 | incoming_delivery 2 | outgoing_delivery 8 | inventory 9 | backorders 0 | cost_this_week 4.5 | total_cost_so_far 150.0"
+    },
+    "wholesaler": {
+      "order": 0,
+      "agent": "TC-A-wholesaler",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:45:24+00:00",
+      "user_message": "P5 | week 30 | customer_orders 2 | incoming_delivery 4 | outgoing_delivery 2 | inventory 21 | backorders 0 | cost_this_week 10.5 | total_cost_so_far 188.0"
+    },
+    "distributor": {
+      "order": 0,
+      "agent": "TC-A-distributor",
+      "label": "P5",
+      "submitted_utc": "2026-12-14T06:45:25+00:00",
+      "user_message": "P5 | week 30 | customer_orders 1 | incoming_delivery 7 | outgoing_delivery 1 | inventory 16 | backorders 0 | cost_this_week 8.0 | total_cost_so_far 177.0"
+    }
+  }
+}

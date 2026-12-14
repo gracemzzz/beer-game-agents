@@ -1,0 +1,25 @@
+{
+  "18": {
+    "factory": {
+      "order": 8,
+      "agent": "AC-B-brewery",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:21:09+00:00",
+      "user_message": "P1 | week 18 | customer_orders 8 | incoming_delivery 1 | outgoing_delivery 8 | inventory 14 | backorders 0 | cost_this_week 7.0 | total_cost_so_far 123.0"
+    },
+    "retailer": {
+      "order": 3,
+      "agent": "AC-B-retailer",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:21:09+00:00",
+      "user_message": "P1 | week 18 | customer_orders 4 | incoming_delivery 7 | outgoing_delivery 4 | inventory 13 | backorders 0 | cost_this_week 6.5 | total_cost_so_far 116.0"
+    },
+    "distributor": {
+      "order": 4,
+      "agent": "AC-B-distributor",
+      "label": "P1",
+      "submitted_utc": "2026-12-14T06:21:10+00:00",
+      "user_message": "P1 | week 18 | customer_orders 4 | incoming_delivery 1 | outgoing_delivery 4 | inventory 11 | backorders 0 | cost_this_week 5.5 | total_cost_so_far 126.0"
+    }
+  }
+}

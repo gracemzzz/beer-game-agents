@@ -2,9 +2,38 @@ import json
 
 import pytest
 
-from beergame import prompts
+from beergame import prompts, runner
 from beergame.agents import MockAgent, Reply, empty_usage
 from beergame.runner import read_jsonl, run_experiment, runs_dir
+
+
+@pytest.mark.parametrize("failures", [1, 6])
+def test_windows_replace_retries_same_payload_and_preserves_old_file_on_failure(tmp_path, monkeypatch, failures):
+    path = tmp_path / "state.json"
+    runner.write_json(path, {"week": 1})
+    replace = runner.os.replace
+    attempts = []
+
+    def temporarily_busy(source, target):
+        attempts.append(json.loads(source.read_text(encoding="utf-8")))
+        if len(attempts) <= failures:
+            error = PermissionError("file in use")
+            error.winerror = 5
+            raise error
+        replace(source, target)
+
+    monkeypatch.setattr(runner.os, "replace", temporarily_busy)
+    monkeypatch.setattr(runner.time, "sleep", lambda _: None)
+    if failures == 6:
+        with pytest.raises(PermissionError):
+            runner.write_json(path, {"week": 2})
+        assert json.loads(path.read_text()) == {"week": 1}
+        assert len(attempts) == 6
+    else:
+        runner.write_json(path, {"week": 2})
+        assert json.loads(path.read_text()) == {"week": 2}
+        assert len(attempts) == 2
+    assert all(value == {"week": 2} for value in attempts)
 
 
 class FlakyAgent(MockAgent):

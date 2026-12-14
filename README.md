@@ -6,6 +6,10 @@ This is a fresh, simplified successor to [gracemzzz/beer-game-experiment](https:
 
 **AI agents working here:** read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md) first.
 
+## Persona replications (Claude Code, no API)
+
+[03: Master's students](experiments/03_masters_2x2/README.md) and [04: Supply-chain professionals](experiments/04_professionals_2x2/README.md) repeated the original undergraduate design. Both are complete; see the [three-cohort results and audit](experiments/PERSONA_COMPARISON.md). Each experiment README contains its setup, launch, status, audit and analysis instructions.
+
 ## Quick start (no API key, no cost)
 
 Requires Python 3.10+ (3.9 works for everything except the Anthropic SDK). On the owner's Mac the conda environment `beergame` (Python 3.11) already exists; `conda activate beergame` uses it.
@@ -52,6 +56,7 @@ Experiment 02 is played by fresh Claude Code agents through a command-line game 
 python simulate.py experiments/02_participants_2x2 status      # progress of the subagent run
 python analyze.py experiments/02_participants_2x2               # H1-H7 tables in results/
 python figures.py experiments/02_participants_2x2               # 20 presentation charts in results/figures/ (needs matplotlib)
+python persona_figures.py                                         # persona bar charts (02 vs 03 vs 04) in experiments/persona_figures/
 python run.py experiments/02_participants_2x2 --workers 8      # free mock check (synthetic)
 ```
 
@@ -86,6 +91,7 @@ analyze.py:     runs/ ──► results/ (weekly.csv, role_fits.csv, chains.csv,
 | `run.py`, `analyze.py` | Run chains through the API (or the mock agent); build result tables |
 | `simulate.py` | Game controller for Claude Code subagents (experiment 02) |
 | `figures.py`, `beergame/figures.py` | Presentation charts (PNG) for a 2 × 2 experiment, drawn from `results/` |
+| `persona_figures.py`, `beergame/persona_figures.py` | Bar charts comparing the undergraduate, master's and professional cohorts by condition and measure |
 | `beergame/engine.py` | Game physics: shipments, backlog, costs |
 | `beergame/config.py` | Reads `config.json`, lists chains |
 | `beergame/prompts.py` | What the model sees each week; reply parsing |

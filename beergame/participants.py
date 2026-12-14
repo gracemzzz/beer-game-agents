@@ -58,17 +58,26 @@ def persona_traits(seed: int) -> dict:
     return {role: {k: rng.choice(options) for k, options in zip(keys, lists)} for role in ROLES}
 
 
-def persona_text(t: dict, person: str = "you") -> str:
-    """Render traits in the second person ("you", one participant per conversation) or the third ("they")."""
-    if person == "you":
-        return (f"You are a {t['year']} undergraduate majoring in {t['major']}. You {t['numbers']}. "
-                f"You are {t['organization']}, you {t['uncertainty']}, and you {t['risk']}. "
-                f"You {t['games']}, and you {t['motive']}. "
-                "You have never played the Beer Game and have no supply-chain work experience.")
-    return (f"A {t['year']} undergraduate majoring in {t['major']}. They {t['numbers']}. "
-            f"They are {t['organization']}, they {t['uncertainty']}, and they {t['risk']}. "
-            f"They {t['games']}, and they {t['motive']}. "
-            "They have never played the Beer Game and have no supply-chain work experience.")
+def persona_text(t: dict, person: str = "you", cohort: str = "undergraduate") -> str:
+    """Render the same seeded traits in the participant's assigned background."""
+    direct = person == "you"
+    subject = "You" if direct else "They"
+    if cohort == "undergraduate":
+        identity = f"a {t['year']} undergraduate majoring in {t['major']}"
+    elif cohort == "masters":
+        identity = f"a master's student studying {t['major']}"
+    elif cohort == "professional":
+        identity = f"a supply-chain operations professional with an academic background in {t['major']}"
+    else:
+        raise ValueError(f"Unknown persona cohort: {cohort}")
+    intro = f"You are {identity}" if direct else identity[0].upper() + identity[1:]
+    experience = "have no supply-chain work experience"
+    if cohort == "professional":
+        experience = "have experience coordinating orders and deliveries at work"
+    return (f"{intro}. {subject} {t['numbers']}. "
+            f"{subject} are {t['organization']}, {subject.lower()} {t['uncertainty']}, and {subject.lower()} {t['risk']}. "
+            f"{subject} {t['games']}, and {subject.lower()} {t['motive']}. "
+            f"{subject} have never played the Beer Game and {experience}.")
 
 
 def personas(seed: int) -> dict:

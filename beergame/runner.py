@@ -45,7 +45,16 @@ def runs_dir(config: dict, live: bool) -> Path:
 def write_json(path: Path, value) -> None:
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(temporary, path)
+    # On Windows a short-lived reader can prevent atomic replacement. Retry
+    # only the rename of the already-written bytes, never the player's turn.
+    for attempt in range(6):
+        try:
+            os.replace(temporary, path)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == 5:
+                raise
+            time.sleep(0.05 * 2 ** attempt)
 
 
 def append_jsonl(path: Path, value) -> None:
