@@ -4,6 +4,7 @@ This file is how one agent session hands work to the next. **Before ending a ses
 
 ## Current state (2026-12-13)
 
+- **Human-study host app (`../beer-game-lab`, 2026-12-13):** commit `7ee10f5` on GitHub `main` adds the macOS `beergame.command` launcher, shares virtual-environment setup with the Windows launchers, and fixes immediate server restart on macOS. The existing runtime pins require Python 3.11 or newer. The lab README and experimenter guide cover both hosts. Apple Silicon passed all 29 lab tests and a four-player synthetic dry run with restart and export. Windows x64 CPython 3.11 runtime wheels resolved. The new Windows setup path still needs an on-device check.
 - **Persona bar charts (2026-12-13):** `python persona_figures.py` writes `experiments/persona_figures/` (an all-measures overview, one chart per measure, `persona_bars.csv`). Bars = cell means per persona × condition, identical to each experiment's `cell_means.csv`.
 - **Experiments 03 and 04 are complete (2026-12-13).** All 52 teams per persona finished on Claude Opus 5.5; 9,984 unique weekly orders and 208 quizzes per run, with model, tool transcripts, orders and engine replay verified. There are no active launch workers. See [the three-persona comparison](experiments/PERSONA_COMPARISON.md) for full H1–H7 results, run exceptions and limitations. Underweighting counts: original undergraduate 207/208, master’s 206/208, professional 205/208. Average lesson-minus-control α_N: −0.0469, +0.0004 and −0.0066 respectively; master’s minus undergraduate +0.0473 and professional minus undergraduate +0.0403. These are AI role-play estimates, not human data.
 
@@ -32,6 +33,8 @@ This file is how one agent session hands work to the next. **Before ending a ses
   - Live Anthropic runs: conda environment `beergame` (`~/opt/anaconda3/envs/beergame/bin/python`), Python 3.11, anthropic 1.17.0, created 2026-11-28. All tests pass there too. Its `messages.create` accepts `output_config`, `thinking` (with `display`) and `cache_control`.
 
 ## Next steps (in order)
+
+- **Beer Game Lab host check:** use `main` at `7ee10f5` or newer and follow the [sibling repo's quick start](../beer-game-lab/README.md#quick-start). From `../beer-game-lab`, use `./beergame.command check` then `./beergame.command` on macOS with Python 3.11+. To use the existing Conda Python on this Mac, run `PATH="$HOME/opt/anaconda3/envs/beergame/bin:$PATH" ./beergame.command`. On Windows, verify `check_config.bat`, `start_server.bat`, `run_tests.bat` and `export_data.bat` on a fresh checkout. Before a lab session, test the participant URL from a second computer on the same network.
 
 - **Persona follow-up finished; review [the comparison](experiments/PERSONA_COMPARISON.md).** No experiment currently needs to be relaunched. Exact rerun, audit and analysis instructions for a fresh replication are in [03 master’s](experiments/03_masters_2x2/README.md) and [04 professionals](experiments/04_professionals_2x2/README.md). The two saved raw runs are frozen. The early master’s launcher summary says 51/52 because b02_AE’s final metadata write failed; the verified turn log has all four roles, 48 weeks and quizzes, and the controller now reports 52/52 without altering raw files. Before a future run consider hardening interrupted multi-team submissions and ensuring a new screen after a partial failure. No new run, commit or push requested.
 
@@ -128,6 +131,17 @@ Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracem
     - Slides: show only the variables of interest from the equations (full versions as backups), and explain α_N with a benchmark. In the meeting, "−1" was used as the benchmark. Croson & Donohue's benchmark is α_N = α_I. Also report p as "p < .01", not "p = .005"; add a future-study slide and an education slide (Katok & Wu).
 
 ## Progress log (newest first)
+
+### 2026-12-13 — Beer Game Lab changes synced
+
+- Committed the macOS and Windows host setup changes as `7ee10f5` and pushed to `main`. [Beer Game Lab commit](https://github.com/ziqianli/beer-game-lab/commit/7ee10f5)
+- Reran `python -m pytest -q` before committing. All 29 lab tests passed on Apple Silicon and all 60 agent-repo tests passed on this Mac. The Windows host and a second device on the lab network still need a session check.
+
+### 2026-12-13 — Beer Game Lab macOS host support
+
+- Updated sibling repo `../beer-game-lab`. The new `beergame.command` and existing Windows batch launchers use `scripts/ensure_env.py` to create their local `.venv`, install from requirements or a local wheel cache, and reuse successful installs. Aligned the launcher checks and package metadata with the existing dependencies' Python 3.11 minimum. The POSIX port check now allows address reuse after a server restart.
+- Verified on native Apple Silicon Python 3.11.18. Online and offline cold setups in paths with spaces checked all eight conditions. All 29 tests passed on native arm64 and on the existing x86-64 Conda Python under Rosetta. The launcher served the participant and admin pages over the host's LAN address. A four-player synthetic dry run completed 12 orders, persisted across an immediate restart on the same port, and produced Excel, CSV ZIP, and automatic SQLite backup files in a temporary checkout. The Windows x64 runtime wheel set resolved for CPython 3.11.
+- Pending Windows launcher execution on a Windows host and a second-device check on the lab's network. Local files are uncommitted. No live agent experiments ran.
 
 ### 2026-12-13 — Persona comparison bar charts
 - Added `beergame/persona_figures.py` and `persona_figures.py`: grouped bar charts (x = the four time × video conditions, bars = undergraduate / master's / professional) for α_N, α_I, total cost, order variance, bullwhip and % underweighting, as an overview and one slide per measure, plus `persona_bars.csv`. α bars average fitted participants (as in `cell_means.csv`), other bars average teams; 95% t intervals, captioned as too narrow because of agent clustering. Underweighting bars are labelled with counts (e.g. 51/52).
