@@ -18,7 +18,7 @@ This file is how one agent session hands work to the next. **Before ending a ses
     - **The bullwhip ratio is now calculated as in Croson & Donohue (2006)** (owner's decision, 2026-12-03, after the results had been seen): upstream ÷ adjacent downstream order variance, mean of the three links. The old measure (order variance ÷ customer demand variance) stays as `bullwhip_vs_demand`, descriptive only. `results/bullwhip_links.csv` holds C&D's ratio of average variances and sign test per group.
     - **The owner's deck still shows the old H3b/H6b numbers** (0.65 vs 0.86, +0.21 on page 21; the bullwhip rows of the page 22 table). They must be replaced by hand.
   - Presentation charts: `python figures.py experiments/02_participants_2x2` writes 20 PNGs to `results/figures/` (needs matplotlib, which is in base Python 3.9 but not in `beergame`).
-- The repo is built, tested (54 tests pass with base Python 3.9; `beergame` has no matplotlib, so 2 figure tests are skipped there) and pushed to GitHub: https://github.com/gracemzzz/beer-game-agents. Work since 2026-11-27 is **uncommitted**, because the owner has not asked for a commit.
+- The repo is built, tested (60 tests pass on the owner's Windows Python 3.11 with matplotlib) and pushed to GitHub: https://github.com/gracemzzz/beer-game-agents. All work through 2026-12-13 (experiments 03/04, persona comparison and charts, the presentation deck) is committed and pushed (commit 86ba16a, at the owner's request).
 - `human_study/` holds the planned human experiment: the new hypotheses H1–H7 (`HYPOTHESES.md`) and the sample size (`SAMPLE_SIZE.md`, `power.py`). H1/H4/H7 are now tested on Croson & Donohue's α_N (own test) and α_I (companion family). Provisional answer: **272 completed participants** (68 chains, 17 per cell) for H1 + H4 at α = .025 each, with δ = 0.10 on α_N **awaiting the owner's confirmation** (δ = 0.05 would need 992). No human data exists.
 - The full pipeline works offline with the mock agent: run → resume → analyze.
 - The engine and analysis exactly reproduce the old repo (`tests/test_engine.py`, `tests/test_analysis.py`):
@@ -132,7 +132,7 @@ Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracem
 ### 2026-12-13 — Persona comparison bar charts
 - Added `beergame/persona_figures.py` and `persona_figures.py`: grouped bar charts (x = the four time × video conditions, bars = undergraduate / master's / professional) for α_N, α_I, total cost, order variance, bullwhip and % underweighting, as an overview and one slide per measure, plus `persona_bars.csv`. α bars average fitted participants (as in `cell_means.csv`), other bars average teams; 95% t intervals, captioned as too narrow because of agent clustering. Underweighting bars are labelled with counts (e.g. 51/52).
 - Verified: all plotted means equal the three `cell_means.csv` files exactly; new test `test_persona_bar_charts_match_cell_means`. Fixed `tests/test_participants.py` to read prompt files as UTF-8 (it failed on Windows because of the ’ character; test-only change). `python -m pytest -q`: 60 passed.
-- Linked the charts from `experiments/PERSONA_COMPARISON.md`; command in README. Nothing in `runs/` touched. Not committed.
+- Linked the charts from `experiments/PERSONA_COMPARISON.md`; command in README. Nothing in `runs/` touched. Committed and pushed to `main` at the owner's request.
 
 ### 2026-12-13 — Both persona cohorts finished, audited and compared
 
