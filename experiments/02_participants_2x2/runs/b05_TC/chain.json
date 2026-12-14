@@ -1,0 +1,83 @@
+{
+  "chain_id": "b05_TC",
+  "block_id": "b05",
+  "seed": 1470005,
+  "condition": "TC",
+  "condition_label": "8 s + control video",
+  "mode": "participant_agents",
+  "runner": "claude_code_subagents",
+  "condition_settings": {
+    "label": "8 s + control video",
+    "fictional_seconds": 8,
+    "factors": {
+      "T": 1,
+      "E": 0
+    },
+    "videos": [
+      {
+        "title": "How the Beer Game works",
+        "file": "prompts/video_intro.md"
+      },
+      {
+        "title": "How beer labels shape taste",
+        "file": "prompts/video_control.md"
+      }
+    ]
+  },
+  "weeks": 48,
+  "demand": {
+    "type": "uniform",
+    "low": 0,
+    "high": 8
+  },
+  "memory": "agent_context",
+  "synthetic": false,
+  "agent": {
+    "provider": "claude_code_subagent",
+    "model": "claude-opus-5-5 (Claude Code general-purpose subagents, inheriting the session model)"
+  },
+  "personas": {
+    "retailer": "You are a third-year undergraduate majoring in sociology. You are very comfortable with numbers. You are organized and careful, you tend to get anxious when things are uncertain, and you are comfortable taking chances. You often play strategy or simulation games, and you signed up mainly for the participation payment. You have never played the Beer Game and have no supply-chain work experience.",
+    "wholesaler": "You are a first-year undergraduate majoring in economics. You are reasonably comfortable with numbers. You are relaxed and spontaneous, you tend to get anxious when things are uncertain, and you are comfortable taking chances. You rarely play strategy or simulation games, and you signed up because the game sounded interesting. You have never played the Beer Game and have no supply-chain work experience.",
+    "distributor": "You are a second-year undergraduate majoring in art history. You are very comfortable with numbers. You are organized and careful, you tend to get anxious when things are uncertain, and you are comfortable taking chances. You rarely play strategy or simulation games, and you signed up mainly for the participation payment. You have never played the Beer Game and have no supply-chain work experience.",
+    "factory": "You are a second-year undergraduate majoring in nursing. You are reasonably comfortable with numbers. You are relaxed and spontaneous, you tend to get anxious when things are uncertain, and you prefer to play it safe. You rarely play strategy or simulation games, and you signed up because the game sounded interesting. You have never played the Beer Game and have no supply-chain work experience."
+  },
+  "players": {
+    "retailer": {
+      "agent": "TC-A-retailer",
+      "label": "P5"
+    },
+    "wholesaler": {
+      "agent": "TC-A-wholesaler",
+      "label": "P5"
+    },
+    "distributor": {
+      "agent": "TC-A-distributor",
+      "label": "P5"
+    },
+    "factory": {
+      "agent": "TC-A-brewery",
+      "label": "P5"
+    }
+  },
+  "status": "complete",
+  "completed_weeks": 48,
+  "cost_usd": 0.0,
+  "created_utc": "2026-11-28T22:19:33+00:00",
+  "updated_utc": "2026-11-28T22:26:19+00:00",
+  "stop_reason": "",
+  "completed_utc": "2026-11-28T22:26:19+00:00",
+  "quiz_scores": {
+    "retailer": 2,
+    "wholesaler": 0,
+    "distributor": 2,
+    "factory": 2
+  },
+  "quiz_questions": 3,
+  "recalled_seconds": {
+    "retailer": 8,
+    "wholesaler": 8,
+    "distributor": 8,
+    "factory": 8
+  }
+}

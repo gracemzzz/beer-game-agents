@@ -1,0 +1,17 @@
+condition,link,n_chains,ratio_of_average_variances,increases,n,sign_test_p
+AC,wholesaler/retailer,13,1.3517411592302648,11,13,
+AC,distributor/wholesaler,13,1.384286203355015,12,13,
+AC,factory/distributor,13,1.294395669318385,12,13,
+AC,all links,13,,35,39,3.353161446284503e-07
+AE,wholesaler/retailer,13,1.0092228748902843,6,13,
+AE,distributor/wholesaler,13,1.3986325563970134,13,13,
+AE,factory/distributor,13,1.234399364781739,12,13,
+AE,all links,13,,31,39,0.0002940768754342571
+TC,wholesaler/retailer,13,1.324798747763864,11,13,
+TC,distributor/wholesaler,13,1.4134909735382348,13,13,
+TC,factory/distributor,13,1.4384176559031223,13,13,
+TC,all links,13,,37,39,2.841261448338628e-09
+TE,wholesaler/retailer,13,0.9210993104365759,5,13,
+TE,distributor/wholesaler,13,1.2098694108443158,10,13,
+TE,factory/distributor,13,1.2915580668908304,12,13,
+TE,all links,13,,27,39,0.023702702470473014

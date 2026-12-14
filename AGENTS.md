@@ -17,3 +17,9 @@
 7. **Tests.** `python -m pytest -q` must pass before you commit. Add a test when you add behaviour.
 8. **Reports** contain only current definitions, methods and results. Keep revision history in HANDOFF.md, not in reports.
 9. **Git.** Commit only tested work with a clear message. Never commit `.env`, keys, `runs_mock/` or `results_mock/`.
+10. **Experiments and reruns.**
+    - Each `experiments/NN_name/README.md` states the experiment's status and the exact commands to rerun it.
+    - HANDOFF.md "Next steps" names the experiment in progress and how to rerun it.
+    - Live Anthropic runs need Python ≥ 3.10: use the conda environment `beergame`. Experiments with `"runner": "claude_code_subagents"` are played by Claude Code subagents through `simulate.py`, never the API.
+    - Claude Code attaches this file and CLAUDE.md to every subagent. Keep hypotheses and expected results out of both, so participant agents cannot see them.
+    - Simulated participants are AI role-play. Label their results that way, never as human data.

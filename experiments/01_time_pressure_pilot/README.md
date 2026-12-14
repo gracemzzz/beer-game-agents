@@ -24,7 +24,15 @@ Does a model portraying ordinary student players order differently when the fict
 - **B − A**: effect of fictional time pressure (same reading).
 - **C − B**: effect of the education reading (same time pressure).
 
-Outcomes: total/holding/backlog cost, order variance, bullwhip, zero-order share, pipeline underweighting gap G (OLS and Tobit). See `beergame/analysis.py` for exact definitions.
+Outcomes: total/holding/backlog cost, order variance, bullwhip, zero-order share, and pipeline underweighting as in Croson & Donohue (2006): supply-line weight α_N, inventory weight α_I and the share of roles with α_N > α_I (OLS; Tobit as a check). See `beergame/analysis.py` for exact definitions.
+
+## Link to the study hypotheses
+
+The study hypotheses are in [human_study/HYPOTHESES.md](../../human_study/HYPOTHESES.md). This pilot gives AI role-play analogues of some of them:
+
+- **B − A** (8 s minus 120 s, control reading) corresponds to H1–H3: tight deadlines increase the supply-line weight α_N (weaker reaction to cases on order), total cost, order variance and bullwhip.
+- **C − B** (education minus control reading, both 8 s) corresponds to H4–H6, but only under the tight deadline.
+- **H7** (does decision time moderate the education effect?) needs a fourth condition, 120 s + education reading. This pilot does not have it.
 
 ## Before running live
 

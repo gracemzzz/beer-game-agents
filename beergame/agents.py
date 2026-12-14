@@ -50,7 +50,10 @@ class MockAgent:
 
     def reply(self, system: str, messages: list, schema: dict, schema_name: str) -> Reply:
         display = json.loads(messages[-1]["content"])
-        if "roles" in display:
+        if "customer_orders" in display:  # one participant's screen (participant mode)
+            net = display["inventory"] - display["backorders"]
+            answer = {"order": max(0, round(display["customer_orders"] + 0.3 * (12 - net)))}
+        elif "roles" in display:
             answer = {}
             for s in display["roles"]:
                 net = s["inventory"] - s["backlog"]
@@ -58,8 +61,9 @@ class MockAgent:
                 answer[s["role"]] = max(0, round(q))
         else:  # quiz
             answer = {q["question_id"]: sorted(q["choices"])[0] for q in display["questions"]}
-            if "fictional_student_seconds" in schema["properties"]:
-                answer["fictional_student_seconds"] = 0
+            for key in ("fictional_student_seconds", "seconds_per_decision"):
+                if key in schema["properties"]:
+                    answer[key] = 0
         return Reply(text=json.dumps(answer), usage=empty_usage(), model=self.model,
                      stop_reason="mock")
 

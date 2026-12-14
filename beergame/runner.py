@@ -85,8 +85,13 @@ def run_experiment(config: dict, live: bool, chain_ids=None, workers: int = 1,
                 shutil.move(str(info_path.parent), str(target))
                 log(f"{chain['chain_id']}: failed attempt moved to {target.relative_to(folder)}")
 
+    if config.get("mode") == "participant_agents":
+        from .participants import run_chain as play
+    else:
+        play = run_chain
+
     def one(chain):
-        status = run_chain(config, chain, agent, budget, folder / chain["chain_id"], live, log)
+        status = play(config, chain, agent, budget, folder / chain["chain_id"], live, log)
         return chain["chain_id"], status
 
     if workers <= 1:

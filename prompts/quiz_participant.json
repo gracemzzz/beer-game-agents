@@ -1,0 +1,35 @@
+[
+  {
+    "question_id": "q01",
+    "question": "In the original Beer Game studies, what mainly caused the large swings in orders?",
+    "choices": {
+      "A": "Big changes in customer demand.",
+      "B": "Players' own orders, made without counting beer already on its way.",
+      "C": "Random shipping errors.",
+      "D": "The brewery running out of capacity."
+    },
+    "correct_answer": "B"
+  },
+  {
+    "question_id": "q02",
+    "question": "A retailer has 2 cases in inventory, no backorders, and 14 cases it ordered earlier that will arrive over the next three weeks. Customers order about 4 cases a week. Which statement is most accurate?",
+    "choices": {
+      "A": "The retailer is about to run out, so it must order a lot now.",
+      "B": "The next weeks depend on the 14 cases on the way as well as the 2 in inventory.",
+      "C": "Cases ordered earlier do not matter until they arrive.",
+      "D": "The retailer should order exactly 4 cases."
+    },
+    "correct_answer": "B"
+  },
+  {
+    "question_id": "q03",
+    "question": "Customer orders are steady with small ups and downs. Which role is most likely to see the biggest swings in the orders it receives?",
+    "choices": {
+      "A": "Retailer",
+      "B": "Wholesaler",
+      "C": "Distributor",
+      "D": "Brewery"
+    },
+    "correct_answer": "D"
+  }
+]
