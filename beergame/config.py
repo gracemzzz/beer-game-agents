@@ -76,6 +76,8 @@ def check_config(config: dict) -> None:
              "subagents.squads_per_condition must be a positive integer")
         need(sub.get("cohort", "undergraduate") in ("undergraduate", "masters", "professional"),
              "unknown subagents.cohort")
+        need(sub.get("major") is None or (isinstance(sub["major"], str) and sub["major"].strip()),
+             "subagents.major must be a non-empty string when given")
         need((REPO / sub.get("brief", "")).is_file(), "subagents.brief file not found")
         need(isinstance(sub.get("model"), str) and sub["model"], "subagents.model is required")
     agent = config.get("agent", {})

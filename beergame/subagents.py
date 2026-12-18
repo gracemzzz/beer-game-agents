@@ -105,6 +105,16 @@ def plan(config) -> dict:
     return agents
 
 
+def cohort_traits(config, seed: int) -> dict:
+    """The block's seeded traits, with every major set to subagents.major when the config fixes one."""
+    traits = persona_traits(seed)
+    major = config["subagents"].get("major")
+    if major:
+        for t in traits.values():
+            t["major"] = major
+    return traits
+
+
 def participant_noun(config) -> str:
     return "participant" if "cohort" in config["subagents"] else "student"
 
@@ -116,7 +126,7 @@ def brief_text(config, agent: dict) -> str:
     videos = "\n\n".join(f"## Video {i}: {v['title']}\n\n{prompts.read_text(v['file'])}"
                          for i, v in enumerate(condition["videos"], start=1))
     people = "\n".join(
-        f"- **{p['label']}**: {persona_text(persona_traits(chains[p['chain_id']]['seed'])[agent['role']], 'they', cohort)}"
+        f"- **{p['label']}**: {persona_text(cohort_traits(config, chains[p['chain_id']]['seed'])[agent['role']], 'they', cohort)}"
         for p in agent["participants"])
     allowance = TIME_TEXT.replace("student", participant_noun(config)).replace("{seconds}", str(condition["fictional_seconds"])) \
         if condition.get("fictional_seconds") is not None else ""
@@ -160,7 +170,7 @@ def setup(config) -> dict:
                 demand=config["demand"], memory="agent_context", synthetic=False,
                 agent=dict(provider="claude_code_subagent", model=config["subagents"]["model"]),
                 personas={role: persona_text(t, cohort=config["subagents"].get("cohort", "undergraduate"))
-                         for role, t in persona_traits(chain["seed"]).items()},
+                         for role, t in cohort_traits(config, chain["seed"]).items()},
                 players={role: by_chain[chain["chain_id"]][role] for role in ROLES},
                 status="running", completed_weeks=0, cost_usd=0.0, created_utc=now()))
     return agents

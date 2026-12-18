@@ -56,7 +56,7 @@ Experiment 02 is played by fresh Claude Code agents through a command-line game 
 python simulate.py experiments/02_participants_2x2 status      # progress of the subagent run
 python analyze.py experiments/02_participants_2x2               # H1-H7 tables in results/
 python figures.py experiments/02_participants_2x2               # 20 presentation charts in results/figures/ (needs matplotlib)
-python persona_figures.py                                         # persona bar charts (02 vs 03 vs 04) in experiments/persona_figures/
+python persona_figures.py                                         # persona bar charts (02, 05, 03, 06, 04) in experiments/persona_figures/
 python run.py experiments/02_participants_2x2 --workers 8      # free mock check (synthetic)
 ```
 
@@ -91,7 +91,7 @@ analyze.py:     runs/ ──► results/ (weekly.csv, role_fits.csv, chains.csv,
 | `run.py`, `analyze.py` | Run chains through the API (or the mock agent); build result tables |
 | `simulate.py` | Game controller for Claude Code subagents (experiment 02) |
 | `figures.py`, `beergame/figures.py` | Presentation charts (PNG) for a 2 × 2 experiment, drawn from `results/` |
-| `persona_figures.py`, `beergame/persona_figures.py` | Bar charts comparing the undergraduate, master's and professional cohorts by condition and measure |
+| `persona_figures.py`, `beergame/persona_figures.py` | Bar charts comparing the undergraduate, business undergraduate, master's, business master's and professional cohorts by condition and measure |
 | `beergame/engine.py` | Game physics: shipments, backlog, costs |
 | `beergame/config.py` | Reads `config.json`, lists chains |
 | `beergame/prompts.py` | What the model sees each week; reply parsing |

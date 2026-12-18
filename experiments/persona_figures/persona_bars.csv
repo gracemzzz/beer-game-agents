@@ -23,6 +23,30 @@ Undergraduate,TE,8 s + education video,total_cost,1031.6153846153845,56.35751925
 Undergraduate,TE,8 s + education video,order_variance,3.4407307010365527,1.0221507771756457,13
 Undergraduate,TE,8 s + education video,bullwhip,1.1205875936499778,0.10729173905938279,13
 Undergraduate,TE,8 s + education video,underweighting,100.0,,52
+Business undergrad,AC,120 s + control video,alpha_N,-0.11511676358057082,0.028689903249386046,52
+Business undergrad,AC,120 s + control video,alpha_I,-0.2505022964305125,0.030664148504721603,52
+Business undergrad,AC,120 s + control video,total_cost,1094.7307692307693,70.21842151471178,13
+Business undergrad,AC,120 s + control video,order_variance,4.466150095471905,1.1029028261056912,13
+Business undergrad,AC,120 s + control video,bullwhip,1.3116594760512443,0.09056483831216927,13
+Business undergrad,AC,120 s + control video,underweighting,100.0,,52
+Business undergrad,AE,120 s + education video,alpha_N,-0.13609027186008993,0.03460112147367538,52
+Business undergrad,AE,120 s + education video,alpha_I,-0.23726492150101247,0.03350403655049715,52
+Business undergrad,AE,120 s + education video,total_cost,1037.6923076923076,68.15625211934609,13
+Business undergrad,AE,120 s + education video,order_variance,3.0888570649208944,0.783697752109481,13
+Business undergrad,AE,120 s + education video,bullwhip,1.1090309560695195,0.09412399785495341,13
+Business undergrad,AE,120 s + education video,underweighting,98.07692307692307,,52
+Business undergrad,TC,8 s + control video,alpha_N,-0.06231049437403334,0.03041195376192528,52
+Business undergrad,TC,8 s + control video,alpha_I,-0.24196898085002114,0.03288938687634703,52
+Business undergrad,TC,8 s + control video,total_cost,1218.423076923077,84.58081403005268,13
+Business undergrad,TC,8 s + control video,order_variance,7.816992294053463,2.256296011097072,13
+Business undergrad,TC,8 s + control video,bullwhip,1.3249463817542357,0.10261497337239989,13
+Business undergrad,TC,8 s + control video,underweighting,100.0,,52
+Business undergrad,TE,8 s + education video,alpha_N,-0.11866071201553291,0.029328126848754767,52
+Business undergrad,TE,8 s + education video,alpha_I,-0.221863065896737,0.02815897889557134,52
+Business undergrad,TE,8 s + education video,total_cost,1063.7692307692307,71.8940106034277,13
+Business undergrad,TE,8 s + education video,order_variance,3.468630660120022,1.0536282581451168,13
+Business undergrad,TE,8 s + education video,bullwhip,1.1814846971819755,0.0948564412071706,13
+Business undergrad,TE,8 s + education video,underweighting,98.07692307692307,,52
 Master's,AC,120 s + control video,alpha_N,-0.15295811808618381,0.030251861749037934,52
 Master's,AC,120 s + control video,alpha_I,-0.28120826033628465,0.03159765934490118,52
 Master's,AC,120 s + control video,total_cost,1093.0384615384614,66.88609411495005,13
@@ -47,6 +71,30 @@ Master's,TE,8 s + education video,total_cost,1031.0384615384614,76.3107526915137
 Master's,TE,8 s + education video,order_variance,3.3457105837424987,1.0845409249916116,13
 Master's,TE,8 s + education video,bullwhip,1.1763625128340214,0.10345822730228298,13
 Master's,TE,8 s + education video,underweighting,96.15384615384616,,52
+Business master's,AC,120 s + control video,alpha_N,-0.14696578931728912,0.038825324908610265,52
+Business master's,AC,120 s + control video,alpha_I,-0.26106179432553156,0.03571922612673454,52
+Business master's,AC,120 s + control video,total_cost,1044.6538461538462,74.25559155265891,13
+Business master's,AC,120 s + control video,order_variance,4.029042212220404,1.4065439010893999,13
+Business master's,AC,120 s + control video,bullwhip,1.2541504208048255,0.11819756568741227,13
+Business master's,AC,120 s + control video,underweighting,100.0,,52
+Business master's,AE,120 s + education video,alpha_N,-0.14065754927780733,0.03308825153535335,52
+Business master's,AE,120 s + education video,alpha_I,-0.24451741222747694,0.03283332667350082,52
+Business master's,AE,120 s + education video,total_cost,998.8846153846154,54.51418016269263,13
+Business master's,AE,120 s + education video,order_variance,3.0641110883797045,0.7258129246360798,13
+Business master's,AE,120 s + education video,bullwhip,1.182724566342699,0.10690500648963176,13
+Business master's,AE,120 s + education video,underweighting,100.0,,52
+Business master's,TC,8 s + control video,alpha_N,-0.12179909947857942,0.033055488613387196,52
+Business master's,TC,8 s + control video,alpha_I,-0.2602561444765491,0.02728784428187326,52
+Business master's,TC,8 s + control video,total_cost,1130.1923076923076,57.82103487739128,13
+Business master's,TC,8 s + control video,order_variance,4.8615827877795965,1.2438672447049242,13
+Business master's,TC,8 s + control video,bullwhip,1.3104082165210502,0.08780022436313194,13
+Business master's,TC,8 s + control video,underweighting,98.07692307692307,,52
+Business master's,TE,8 s + education video,alpha_N,-0.12612198311394687,0.025668067352248324,52
+Business master's,TE,8 s + education video,alpha_I,-0.236697975217008,0.025433932914802473,52
+Business master's,TE,8 s + education video,total_cost,1031.576923076923,68.03428617928022,13
+Business master's,TE,8 s + education video,order_variance,3.062679009819968,0.7860134391816548,13
+Business master's,TE,8 s + education video,bullwhip,1.0471952528787507,0.08264241337457295,13
+Business master's,TE,8 s + education video,underweighting,100.0,,52
 Professional,AC,120 s + control video,alpha_N,-0.12736448249916796,0.025322978813978558,52
 Professional,AC,120 s + control video,alpha_I,-0.2529019881568285,0.03163712128429251,52
 Professional,AC,120 s + control video,total_cost,1136.923076923077,56.670596150641174,13

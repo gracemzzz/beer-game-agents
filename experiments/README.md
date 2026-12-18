@@ -18,6 +18,8 @@ One folder per experiment, numbered in order. Each contains:
 | 02 | [Simulated participants, 2 × 2](02_participants_2x2/README.md): 120 s / 8 s × control / education video; played by Claude Code subagents (no API); no information sharing; 48 weeks; 52 teams = 208 participants; H1–H7 | Complete (2026-11-28) |
 | 03 | [Master’s students](03_masters_2x2/README.md), matched four-cell repeat of 02 | Complete |
 | 04 | [Supply-chain professionals](04_professionals_2x2/README.md), matched four-cell repeat of 02 | Complete |
+| 05 | [Business-school undergraduates](05_business_undergrads_2x2/README.md): 02 with every major set to business administration | Complete (2026-12-17) |
+| 06 | [Business-school master's students](06_business_masters_2x2/README.md): 03 with every major set to business administration | Complete (2026-12-17) |
 
 [Results across all three personas](PERSONA_COMPARISON.md).
 

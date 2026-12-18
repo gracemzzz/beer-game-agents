@@ -47,6 +47,31 @@ def test_replication_matches_baseline_with_consistent_profiles(tmp_path, experim
         assert "no supply-chain work experience" not in brief and "student" not in brief
 
 
+@pytest.mark.parametrize("experiment,baseline,identity", [
+    ("05_business_undergrads_2x2", "02_participants_2x2", "undergraduate majoring in business administration"),
+    ("06_business_masters_2x2", "03_masters_2x2", "master's student studying business administration"),
+])
+def test_business_cohorts_change_only_the_major(tmp_path, experiment, baseline, identity):
+    import re
+    from beergame.config import chain_list
+    old = load_config(f"experiments/{baseline}")
+    cfg = load_config(f"experiments/{experiment}")
+    assert chain_list(cfg) == chain_list(old) and subagents.plan(cfg) == subagents.plan(old)
+    assert {k: v for k, v in cfg["subagents"].items() if k != "major"} == old["subagents"]
+    for key in ("weeks", "demand", "conditions", "analysis", "memory", "runner", "prompts", "agent"):
+        assert cfg[key] == old[key]
+    for agent_id, agent in subagents.plan(cfg).items():
+        mine, theirs = subagents.brief_text(cfg, agent), subagents.brief_text(old, agent)
+        assert mine.count(identity) == len(agent["participants"])
+        # Removing the major leaves the baseline's briefing word for word.
+        strip = r"(majoring in|studying) [A-Za-z ]+?\. "
+        assert re.sub(strip, "", mine) == re.sub(strip, "", theirs)
+    cfg.update(experiment_dir=str(tmp_path), experiment_arg=f"experiments/{experiment}")
+    subagents.setup(cfg)
+    chain = json.loads((tmp_path / "runs/b05_TE/chain.json").read_text(encoding="utf-8"))
+    assert all(identity in text for text in chain["personas"].values())
+
+
 def screens(output):
     """Parse 'P1 | week 3 | customer_orders 5 | ...' lines into {label: fields}."""
     rows = {}
@@ -228,6 +253,18 @@ def test_persona_bar_charts_match_cell_means(config, tmp_path):
         assert (mine - cells[metric]).abs().max() < 1e-9
     under = table[(table.cohort == "First") & (table.metric == "underweighting")].set_index("condition")["mean"]
     assert (under - 100 * cells.underweighting_share).abs().max() < 1e-9
+
+
+def test_persona_bar_charts_take_five_cohorts_with_styles(config, tmp_path):
+    pytest.importorskip("matplotlib")
+    from beergame import persona_figures
+    play_all(config)
+    out = analyze(config, live=True).parent
+    names = ["U", "BU", "M", "BM", "P"]
+    styles = {"BU": ("#184f95", "//"), "BM": ("#a8481a", "//")}
+    paths = persona_figures.draw({n: out for n in names}, tmp_path / "bars", styles)
+    assert all(p.stat().st_size > 10_000 for p in paths[:-1])
+    assert list(pd.read_csv(paths[-1]).cohort.unique()) == names
 
 
 def test_figure_p_values_are_reported_as_thresholds():

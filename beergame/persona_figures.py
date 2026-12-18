@@ -19,9 +19,11 @@ from matplotlib.patches import Patch  # noqa: E402
 
 from beergame.figures import AXIS, INK, INK2, header, mean_ci, style  # noqa: E402
 
-# Categorical slots 1-3 of the dataviz reference palette, in fixed order; validated as a set
-# (CVD Delta E >= 12.6, normal-vision >= 28.1). Contrast vs white is below 3:1, so bars carry value labels.
-COHORT_COLORS = ["#257de0", "#f47230", "#00b894"]
+# Default bar colours by position. Validated as an adjacent set with the dataviz palette validator
+# (light surface: worst adjacent CVD Delta E 16.0, normal-vision 16.5). Contrast vs white is below 3:1
+# for some, so single-measure charts carry value labels. Callers may pass styles {cohort: (colour, hatch)}
+# so a cohort keeps its colour whatever else is drawn.
+COHORT_COLORS = ["#257de0", "#184f95", "#f47230", "#a8481a", "#00b894"]
 CONDITIONS = ["AC", "AE", "TC", "TE"]
 CONDITION_TICKS = {"AC": "120 s\nNo Education", "AE": "120 s\nEducation",
                    "TC": "8 s\nNo Education", "TE": "8 s\nEducation"}
@@ -65,14 +67,16 @@ def summarize(experiments: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def bars(ax, table: pd.DataFrame, metric: str, cohorts: list, value_labels: bool):
-    """Grouped bars: conditions on x, one bar per cohort."""
+def bars(ax, table: pd.DataFrame, metric: str, styles: dict, value_labels: bool):
+    """Grouped bars: conditions on x, one bar per cohort, styles = {cohort: (colour, hatch)} in order."""
     title, ylabel, digits = METRICS[metric]
+    cohorts = list(styles)
     width = 0.8 / len(cohorts)
-    for i, (cohort, color) in enumerate(zip(cohorts, COHORT_COLORS)):
+    for i, (cohort, (color, hatch)) in enumerate(styles.items()):
         rows = table[(table.metric == metric) & (table.cohort == cohort)].set_index("condition").loc[CONDITIONS]
         x = [c + (i - (len(cohorts) - 1) / 2) * width for c in range(len(CONDITIONS))]
-        ax.bar(x, rows["mean"], width=width, color=color, edgecolor="white", linewidth=1.5, label=cohort, zorder=2)
+        ax.bar(x, rows["mean"], width=width, color=color, edgecolor="white", linewidth=1.5 if len(cohorts) < 5 else 1,
+               hatch=hatch, label=cohort, zorder=2)
         if rows["ci95_half_width"].notna().any():
             ax.errorbar(x, rows["mean"], yerr=rows["ci95_half_width"], fmt="none", ecolor=INK,
                         elinewidth=1.2, capsize=0, zorder=3)
@@ -82,7 +86,8 @@ def bars(ax, table: pd.DataFrame, metric: str, cohorts: list, value_labels: bool
                 text = f"{round(m * n / 100)}/{n}" if metric == "underweighting" else f"{m:,.{digits}f}"
                 ax.annotate(text, (xi, end), xytext=(0, 3 if m >= 0 else -3),
                             textcoords="offset points", ha="center", va="bottom" if m >= 0 else "top",
-                            fontsize=8, color=INK2)
+                            fontsize=8 if len(cohorts) < 5 else 6.5, color=INK2,
+                            rotation=0 if len(cohorts) < 5 else 90)
     ax.axhline(0, color=AXIS, lw=1, zorder=1)
     ax.set_xticks(range(len(CONDITIONS)))
     ax.set_xticklabels([CONDITION_TICKS[c] for c in CONDITIONS], fontsize=9.5)
@@ -93,25 +98,29 @@ def bars(ax, table: pd.DataFrame, metric: str, cohorts: list, value_labels: bool
     return title
 
 
-def legend(fig, cohorts, y):
-    handles = [Patch(color=c, label=name) for name, c in zip(cohorts, COHORT_COLORS)]
-    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.98, y), ncol=len(cohorts), fontsize=11)
+def legend(fig, styles, y):
+    handles = [Patch(facecolor=c, edgecolor="white", hatch=h, label=name) for name, (c, h) in styles.items()]
+    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.98, y), ncol=len(styles),
+               fontsize=11 if len(styles) < 5 else 10, handleheight=1.4)
 
 
 def footnote(fig, text):
     fig.text(0.02, 0.02, text, fontsize=9.5, color=INK2, va="bottom")
 
 
-def draw(experiments: dict, out_dir) -> list:
-    """experiments: {cohort name: experiment folder}, in display order. Writes PNGs and a CSV."""
+def draw(experiments: dict, out_dir, styles: dict = None) -> list:
+    """experiments: {cohort name: experiment folder}, in display order. Writes PNGs and a CSV.
+    styles: optional {cohort name: (colour, hatch or None)}; default COHORT_COLORS by position, no hatch."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     table = summarize(experiments)
     cohorts = list(experiments)
+    styles = {c: (styles or {}).get(c, (COHORT_COLORS[i], None)) for i, c in enumerate(cohorts)}
     table.to_csv(out / "persona_bars.csv", index=False)
     style()
     teams = table[table.metric == "total_cost"].groupby("cohort").n.sum()
-    sample = ", ".join(f"{c} {teams[c]} teams" for c in cohorts)
+    sample = (f"{teams.iloc[0]} teams in each of {len(cohorts)} cohorts" if teams.nunique() == 1
+              else ", ".join(f"{c} {teams[c]} teams" for c in cohorts))
     ci_note = ("Error bars: 95% intervals across the participants (weights) or teams (other measures) of each "
                "group; one agent played several participants, so they are too narrow.")
     paths = []
@@ -120,20 +129,20 @@ def draw(experiments: dict, out_dir) -> list:
     fig.subplots_adjust(top=0.84, bottom=0.09, left=0.05, right=0.99, wspace=0.28, hspace=0.42)
     header(fig, "Performance by persona and condition", ci_note)
     for ax, metric in zip(axes.flat, METRICS):
-        ax.set_title(bars(ax, table, metric, cohorts, value_labels=False), fontsize=12.5)
+        ax.set_title(bars(ax, table, metric, styles, value_labels=False), fontsize=12.5)
         ax.set_ylabel(ax.get_ylabel(), fontsize=8.5)
-    legend(fig, cohorts, 0.955)
+    legend(fig, styles, 0.955)
     footnote(fig, f"{NOTE} {sample}. Underweighting: share of all fitted participants in the group.")
     paths.append(save(fig, out / "0_all_metrics.png"))
 
     for i, metric in enumerate(METRICS, start=1):
         fig, ax = plt.subplots(figsize=SIZE)
         fig.subplots_adjust(top=0.72, bottom=0.17, left=0.1, right=0.98)
-        title = bars(ax, table, metric, cohorts, value_labels=True)
+        title = bars(ax, table, metric, styles, value_labels=True)
         sub = ("Bars: share of all fitted participants in the group. No interval." if metric == "underweighting"
                else ci_note.replace(" of each group;", "\nof each group.").replace(" one agent", " One agent"))
         header(fig, f"{title} by persona and condition", sub)
-        legend(fig, cohorts, 0.83)
+        legend(fig, styles, 0.83)
         footnote(fig, f"{NOTE} {sample}.")
         paths.append(save(fig, out / f"{i}_{metric}.png"))
     return paths + [out / "persona_bars.csv"]
