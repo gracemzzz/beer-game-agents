@@ -2,10 +2,11 @@
 
 This file is how one agent session hands work to the next. **Before ending a session, update "Current state" and "Next steps", then add a dated entry at the top of the "Progress log".** Keep entries short and factual: what changed, what was verified, what is unfinished.
 
-## Current state (2026-12-17)
+## Current state (2026-12-19)
 
+- **Repository sync (2026-12-19):** this Mac has the business-school experiment commits through `0630300`. The lab remains at `7ee10f5`, matching its GitHub `main`. All 63 agent-repo tests and 29 lab tests passed on this Mac.
 - **Business-school cohorts (2026-12-17): COMPLETE.** Owner asked for two more persona cohorts with every participant's major = business administration (the earlier cohorts draw one of 16 majors at random per participant; they were never all chemistry). `05_business_undergrads_2x2` = 02 with only the major changed (same brief, seeds, plan); `06_business_masters_2x2` = 03 with only the major changed. New optional config field `subagents.major`. Both 52/52 teams, 9,984 orders, 208 quizzes, exact engine replay, audit 0 violations, all transcripts claude-opus-5-5, no relaunches. Matched differences (AI role-play): 05 − 02 cost +17.1 (p = .20), order variance +0.49 (p = .037), bullwhip −0.029 (p = .19), α_N +0.011 (p = .25); 06 − 03 cost −35.9 (p < .001), order variance −0.11 (p = .48), bullwhip −0.075 (p = .001), α_N −0.012 (p = .23). Paired p-values ignore agent clustering. Details in each README. `persona_figures.py` now draws five cohorts (business cohorts as darker, hatched bars next to their baseline). Committed and pushed to `main` (080597e) at the owner's request.
-- **Human-study host app (`../beer-game-lab`, 2026-12-13):** commit `7ee10f5` on GitHub `main` adds the macOS `beergame.command` launcher, shares virtual-environment setup with the Windows launchers, and fixes immediate server restart on macOS. The existing runtime pins require Python 3.11 or newer. The lab README and experimenter guide cover both hosts. Apple Silicon passed all 29 lab tests and a four-player synthetic dry run with restart and export. Windows x64 CPython 3.11 runtime wheels resolved. The new Windows setup path still needs an on-device check.
+- **Human-study host app (`../beer-game-lab`, 2026-12-13):** commit `7ee10f5` on GitHub `main` adds the macOS `beergame.command` launcher, shares virtual-environment setup with the Windows launchers, and fixes immediate server restart on macOS. The existing runtime pins require Python 3.11 or newer. The lab README and experimenter guide cover both hosts. Apple Silicon passed all 29 lab tests and a four-player synthetic dry run with restart and export. Windows x64 CPython 3.11 runtime wheels resolved. The new Windows setup path still needs an on-device check. The default lab config uses 45-second rounds with order deadlines of 20 seconds (short) and 45 seconds (long).
 - **Persona bar charts (2026-12-13):** `python persona_figures.py` writes `experiments/persona_figures/` (an all-measures overview, one chart per measure, `persona_bars.csv`). Bars = cell means per persona × condition, identical to each experiment's `cell_means.csv`.
 - **Experiments 03 and 04 are complete (2026-12-13).** All 52 teams per persona finished on Claude Opus 5.5; 9,984 unique weekly orders and 208 quizzes per run, with model, tool transcripts, orders and engine replay verified. There are no active launch workers. See [the three-persona comparison](experiments/PERSONA_COMPARISON.md) for full H1–H7 results, run exceptions and limitations. Underweighting counts: original undergraduate 207/208, master’s 206/208, professional 205/208. Average lesson-minus-control α_N: −0.0469, +0.0004 and −0.0066 respectively; master’s minus undergraduate +0.0473 and professional minus undergraduate +0.0403. These are AI role-play estimates, not human data.
 
@@ -35,9 +36,9 @@ This file is how one agent session hands work to the next. **Before ending a ses
 
 ## Next steps (in order)
 
-- **Business-school cohorts (05, 06):** owner reviews `experiments/persona_figures/0_all_metrics.png` and the READMEs; decide whether to add them to `PERSONA_COMPARISON.md` (not yet done) (already committed and pushed). Rerun instructions are in each README.
+- **Business-school cohorts (05, 06):** owner reviews `experiments/persona_figures/0_all_metrics.png` and the READMEs for [05](experiments/05_business_undergrads_2x2/README.md) and [06](experiments/06_business_masters_2x2/README.md), then decides whether to add them to `PERSONA_COMPARISON.md`. Each README has the rerun instructions. Both cohorts are synced to this Mac.
 
-- **Beer Game Lab host check:** use `main` at `7ee10f5` or newer and follow the [sibling repo's quick start](../beer-game-lab/README.md#quick-start). From `../beer-game-lab`, use `./beergame.command check` then `./beergame.command` on macOS with Python 3.11+. To use the existing Conda Python on this Mac, run `PATH="$HOME/opt/anaconda3/envs/beergame/bin:$PATH" ./beergame.command`. On Windows, verify `check_config.bat`, `start_server.bat`, `run_tests.bat` and `export_data.bat` on a fresh checkout. Before a lab session, test the participant URL from a second computer on the same network.
+- **Beer Game Lab host check:** use `main` at `7ee10f5` or newer and follow the [sibling repo's quick start](../beer-game-lab/README.md#quick-start). From `../beer-game-lab`, use `./beergame.command check` to see each condition's round length and order deadline, then `./beergame.command` on macOS with Python 3.11+. To use the existing Conda Python on this Mac, run `PATH="$HOME/opt/anaconda3/envs/beergame/bin:$PATH" ./beergame.command`. On Windows, verify `check_config.bat`, `start_server.bat`, `run_tests.bat` and `export_data.bat` on a fresh checkout. Before a lab session, test the participant URL from a second computer on the same network.
 
 - **Persona follow-up finished; review [the comparison](experiments/PERSONA_COMPARISON.md).** No experiment currently needs to be relaunched. Exact rerun, audit and analysis instructions for a fresh replication are in [03 master’s](experiments/03_masters_2x2/README.md) and [04 professionals](experiments/04_professionals_2x2/README.md). The two saved raw runs are frozen. The early master’s launcher summary says 51/52 because b02_AE’s final metadata write failed; the verified turn log has all four roles, 48 weeks and quizzes, and the controller now reports 52/52 without altering raw files. Before a future run consider hardening interrupted multi-team submissions and ensuring a new screen after a partial failure. No new run, commit or push requested.
 
@@ -135,12 +136,21 @@ Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracem
 
 ## Progress log (newest first)
 
+### 2026-12-19 — Synced both repositories on macOS
+
+- Fast-forwarded `beer-game-agents` from `a37a442` to `0630300`, including the completed 05/06 runs, results and figures. Merged the local lab-timing handoff notes with the upstream business-school cohort notes. The lab was already synced at `7ee10f5`.
+- Verified 63 agent tests and 29 lab tests passed. The lab's existing local virtual environment now includes its development requirements. Cohort comparison review and the Windows and second-device checks remain pending.
+
 ### 2026-12-17 — Business-school cohorts 05 and 06 run and charted (Claude Code, Opus 5.5)
 
 - Owner asked to add undergraduate and master's cohorts "with economics major", then chose business school (business administration) for all participants. Told the owner the existing personas are not all chemistry majors (16 random majors; chemistry 4 of 52 per role set).
 - Code: optional `subagents.major` (`beergame/subagents.py` `cohort_traits`, validated in `config.py`); `persona_figures.draw` takes per-cohort styles (colour, hatch), five-colour default validated with the dataviz palette validator; `persona_figures.py` draws 02, 05, 03, 06, 04 and skips cohorts without results. Tests: business cohorts change only the major (briefs identical to 02/03 with the major removed), five-cohort chart. 63 tests pass on Windows Python 3.12 (installed pytest there).
 - Runs: 05 launched first (32 Agent-tool workers, one coordinator session 9f920aee-006e-46eb-8077-5beebb57e14e), then 06 after 05 finished. Each worker took about 25 minutes. Both complete; audit 0 violations; exact replay; 9,984 orders and 208 quizzes each. No relaunches. Analyses and figures regenerated. Nothing in other experiments' `runs/` touched. Committed and pushed to `main` (080597e) at the owner's request.
 - Unfinished: `PERSONA_COMPARISON.md` does not yet discuss 05/06.
+
+### 2026-12-13 — Lab timing field clarified
+
+- Checked the lab config and round loop. The shared round length sets when the next round starts. The condition's order deadline sets when inputs close and missing orders time out. The stock config waits the full 45 seconds even when all orders arrive early. Windows host and second-device checks remain pending. Only this handoff changed.
 
 ### 2026-12-13 — Beer Game Lab changes synced
 
