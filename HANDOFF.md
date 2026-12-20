@@ -2,8 +2,9 @@
 
 This file is how one agent session hands work to the next. **Before ending a session, update "Current state" and "Next steps", then add a dated entry at the top of the "Progress log".** Keep entries short and factual: what changed, what was verified, what is unfinished.
 
-## Current state (2026-12-19)
+## Current state (2026-12-20)
 
+- **Literature list (2026-12-20):** `literature/README.md` is an annotated reading list on making LLM agents mimic human participants (Beer Game LLM papers, behavioural-operations replications, Centaur, digital twins), the gap this project fills, and four directions. Summaries are from abstracts and publisher pages only.
 - **Repository sync (2026-12-19):** this Mac has the business-school experiment commits through `0630300`. The lab remains at `7ee10f5`, matching its GitHub `main`. All 63 agent-repo tests and 29 lab tests passed on this Mac.
 - **Business-school cohorts (2026-12-17): COMPLETE.** Owner asked for two more persona cohorts with every participant's major = business administration (the earlier cohorts draw one of 16 majors at random per participant; they were never all chemistry). `05_business_undergrads_2x2` = 02 with only the major changed (same brief, seeds, plan); `06_business_masters_2x2` = 03 with only the major changed. New optional config field `subagents.major`. Both 52/52 teams, 9,984 orders, 208 quizzes, exact engine replay, audit 0 violations, all transcripts claude-opus-5-5, no relaunches. Matched differences (AI role-play): 05 − 02 cost +17.1 (p = .20), order variance +0.49 (p = .037), bullwhip −0.029 (p = .19), α_N +0.011 (p = .25); 06 − 03 cost −35.9 (p < .001), order variance −0.11 (p = .48), bullwhip −0.075 (p = .001), α_N −0.012 (p = .23). Paired p-values ignore agent clustering. Details in each README. `persona_figures.py` now draws five cohorts (business cohorts as darker, hatched bars next to their baseline). Committed and pushed to `main` (080597e) at the owner's request.
 - **Human-study host app (`../beer-game-lab`, 2026-12-13):** commit `7ee10f5` on GitHub `main` adds the macOS `beergame.command` launcher, shares virtual-environment setup with the Windows launchers, and fixes immediate server restart on macOS. The existing runtime pins require Python 3.11 or newer. The lab README and experimenter guide cover both hosts. Apple Silicon passed all 29 lab tests and a four-player synthetic dry run with restart and export. Windows x64 CPython 3.11 runtime wheels resolved. The new Windows setup path still needs an on-device check. The default lab config uses 45-second rounds with order deadlines of 20 seconds (short) and 45 seconds (long).
@@ -136,6 +137,9 @@ Old repo (closed 2026-11-27, read-only by convention): https://github.com/gracem
 
 ## Progress log (newest first)
 
+### 2026-12-20 — Literature list added (Claude Code, Opus 5.5)
+
+Owner asked for the paper references discussed in the session to be saved in the repo and pushed. Added `literature/README.md` and a row in the README repository map. Verified two references by web search before writing: Park et al. 2024 is arXiv 2411.10109 (1,052 people, GSS replicated 85% as accurately as two-week self-consistency); Chen et al. is M&SOM 27(2):354–368, 2025, with 18 bias tests, not the nine replications stated in the session's chat answer. Other entries are from abstracts only; full texts not read. No code changes.
 ### 2026-12-19 — Synced both repositories on macOS
 
 - Fast-forwarded `beer-game-agents` from `a37a442` to `0630300`, including the completed 05/06 runs, results and figures. Merged the local lab-timing handoff notes with the upstream business-school cohort notes. The lab was already synced at `7ee10f5`.

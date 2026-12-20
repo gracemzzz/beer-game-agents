@@ -105,6 +105,7 @@ analyze.py:     runs/ ──► results/ (weekly.csv, role_fits.csv, chains.csv,
 | `prompts/` | Instruction, time-allowance, reading and video-transcript texts, plus the quizzes ([guide](prompts/README.md)) |
 | `experiments/NN_name/` | One folder per experiment: `config.json`, `README.md`, `runs/`, `results/` ([guide](experiments/README.md)) |
 | `human_study/` | Planned human study: hypotheses H1–H7 and sample size ([guide](human_study/README.md)) |
+| `literature/` | Annotated reading list on making LLM agents behave like human participants ([list](literature/README.md)) |
 | `tests/` | `python -m pytest -q` |
 
 ## The game
